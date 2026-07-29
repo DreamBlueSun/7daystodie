@@ -2593,7 +2593,7 @@
 		</rect>
 	</window>
 
-	<window name="discordLogin" anchor="Center" pos="-350,200" width="800" height="400" cursor_area="true" depth="1001" controller="DiscordLogin">
+	<window name="discordLogin" anchor="Center" pos="-650,200" width="1300" height="400" cursor_area="true" depth="1001" controller="DiscordLogin">
 		<fullscreencollider color="0,0,0,245" />
 
 		<boxshadow_new color="228,18,21,170" on_press="true" />
@@ -2606,9 +2606,14 @@
 			<label depth="3" pos="0,${-Round((parentinnerheight-50-20)/2,0)}" height="${parentinnerheight-50-20}" pivot="left" name="descriptionText" spacing_y="6" text="{% status_text }" justify="center" font_size="28" overflow="shrinkcontent" upper_case="false" />
 
 			<rect name="buttons" pos="0,${-parentinnerheight+50}" height="50" depth="5">
-				<labeledbutton name="btnOk" pos="000,0" width="200" caption_key="xuiOk" enabled="{done}" />
-				<labeledbutton name="btnCancel" pos="${Round(parentinnerwidth/2,0)-100},0" width="200" caption_key="xuiCancel" visible="{cancellable}" />
-				<labeledbutton name="btnSettings" pos="${parentinnerwidth-250},0" width="250" caption_key="xuiDiscordOpenSettings" visible="{show_settings_button}" enabled="{done}" />
+				<labeledbutton name="btnOk" pos="000,0" width="300" caption_key="xuiOk" enabled="{% done}" />
+				
+				<labeledbutton name="btnCancel" pos="${Round((parentinnerwidth-300)/2,0)},0" width="300" caption_key="xuiCancel" visible="{% cancellable}" />
+				
+				<labeledbutton name="btnRequestAuth" pos="320,0" width="300" caption_key="xuiDiscordRequestAuth" visible="{% done and provisional_login_result == 'PlatformIdLinkedToDiscordAccount' }" />
+				<labeledbutton name="btnUnlink" pos="640,0" width="300" caption_key="xuiDiscordUnlink" visible="{% done and provisional_login_result == 'PlatformIdLinkedToDiscordAccount' and discord_supports_provisional_accounts }" />
+				
+				<labeledbutton name="btnSettings" pos="${parentinnerwidth-300},0" width="300" caption_key="xuiDiscordOpenSettings" visible="{% show_settings_button}" enabled="{% done}" />
 			</rect>
 		</rect>
 	</window>
