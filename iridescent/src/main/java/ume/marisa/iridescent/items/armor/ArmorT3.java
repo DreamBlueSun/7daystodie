@@ -44,6 +44,7 @@ public class ArmorT3 {
                     .replace("T1", "T3")
                     .replace("Arlene", name)
                     .replace("阿琳", zombie.getV().getLocation())
+                    .replace("MarisaArmorFlag_Group", "ResearchInstituteLeader".equals(name) ? "MarisaArmor/S" : "MarisaArmor/T3")
                     .replace("MarisaArmorFlag_ModSlots_1", info.slot1)
                     .replace("MarisaArmorFlag_ModSlots_2", info.slot2)
                     .replace("MarisaArmorFlag_ModSlots_3", info.slot3)

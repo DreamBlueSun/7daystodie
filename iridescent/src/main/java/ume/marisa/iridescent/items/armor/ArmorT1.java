@@ -41,6 +41,7 @@ public class ArmorT1 {
             String replace = armor
                     .replace("Arlene", name)
                     .replace("阿琳", zombie.getV().getLocation())
+                    .replace("MarisaArmorFlag_Group", "MarisaArmor/T1")
                     .replace("MarisaArmorFlag_ModSlots_1", info.slot1)
                     .replace("MarisaArmorFlag_ModSlots_2", info.slot2)
                     .replace("MarisaArmorFlag_ModSlots_3", info.slot3)

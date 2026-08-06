@@ -22,6 +22,7 @@ public class GunSniperRifle {
             de += RANK_ENTITY_DAMAGE_ARR[i - 1];
             entityDamage.append(",").append(de);
             String replace = WEAPON_XML.replace("MarisaWeaponFlag_RANK", String.valueOf(i))
+                    .replace("MarisaWeaponFlag_Group", i >= 9 ? GROUP_MARISA_3 : i >= 5 ? GROUP_MARISA_2 : GROUP_MARISA_1)
                     .replace("MarisaWeaponFlag_T3_TAG", i >= 9 ? T3_TAG : T1_TAG)
                     .replace("MarisaWeaponFlag_CustomIconTint", Constants.RANK_COLOR_LIST.get(i - 1))
                     .replace("MarisaWeaponFlag_EconomicValue", Constants.RANK_ECONOMIC_LIST.get(i - 1))
@@ -54,9 +55,14 @@ public class GunSniperRifle {
     // 模型
     public static final String RANK_MARISA_CUSTOMICON_1 = "gunRifleT3SniperRifle";
 
+    // 武器分组
+    public static final String GROUP_MARISA_1 = "<property name=\"Group\" value=\"Ammo/Weapons,Ranged Weapons,MarisaWeapon/T1\"/>";
+    public static final String GROUP_MARISA_2 = "<property name=\"Group\" value=\"Ammo/Weapons,Ranged Weapons,MarisaWeapon/T2\"/>";
+    public static final String GROUP_MARISA_3 = "<property name=\"Group\" value=\"Ammo/Weapons,Ranged Weapons,MarisaWeapon/T3\"/>";
+
     // 狂化Tag
-    public static final String T1_TAG = "\n\t        <property name=\"Tags\" value=\"weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,magazine,firingMode,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill\"/>";
-    public static final String T3_TAG = "\n\t        <property name=\"Tags\" value=\"weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,magazine,firingMode,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill,PerkT3Marisa\"/>";
+    public static final String T1_TAG = "<property name=\"Tags\" value=\"weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,magazine,firingMode,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill\"/>";
+    public static final String T3_TAG = "<property name=\"Tags\" value=\"weapon,ranged,holdBreathAiming,reloadPenalty,gun,barrelAttachments,sideAttachments,smallTopAttachments,mediumTopAttachments,largeTopAttachments,stock,magazine,firingMode,bottomAttachments,attPerception,perkDeadEye,attachmentsIncluded,canHaveCosmetic,rifleSkill,PerkT3Marisa\"/>";
 
     // 武器合成 星星
     public static final String STAR_DEGRADATION_A = "<passive_effect name=\"DegradationMax\" operation=\"base_set\" value=\"150,200\" tier=\"1,6\" tags=\"perkDeadEye\"/>";
@@ -77,7 +83,9 @@ public class GunSniperRifle {
     public static final String WEAPON_XML = "        <item name=\"GunSniperRifleSMarisaWeaponFlag_RANK\">\n" +
             "            <property name=\"UnlockedBy\" value=\"craftingEquipment\"/>\n" +
             "            <property name=\"TraderStageTemplate\" value=\"baseTier2\"/>\n" +
-            "            <property name=\"Extends\" value=\"MarisaWeaponFlag_Extends\"/>MarisaWeaponFlag_T3_TAG\n" +
+            "            <property name=\"Extends\" value=\"MarisaWeaponFlag_Extends\"/>\n" +
+            "            MarisaWeaponFlag_Group\n" +
+            "            MarisaWeaponFlag_T3_TAG\n" +
             "            <property name=\"SellableToTrader\" value=\"false\"/>\n" +
             "            <property name=\"CustomIcon\" value=\"MarisaWeaponFlag_CustomIcon\"/>\n" +
             "            <property name=\"CustomIconTint\" value=\"MarisaWeaponFlag_CustomIconTint\"/>\n" +

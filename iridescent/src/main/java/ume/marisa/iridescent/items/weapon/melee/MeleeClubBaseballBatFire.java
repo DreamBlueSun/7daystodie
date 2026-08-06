@@ -1,13 +1,13 @@
-package ume.marisa.iridescent.items.weapon;
+package ume.marisa.iridescent.items.weapon.melee;
 
 import ume.marisa.iridescent.constant.Constants;
 import ume.marisa.iridescent.utils.WriteToFile;
 
 /**
- * 烈焰长矛
+ * 烈焰棍棒
  */
 
-public class MeleeSpearIronFire {
+public class MeleeClubBaseballBatFire {
 
     // 开始
     public static final String START = "    <append xpath=\"/items\">\n" + "\n";
@@ -26,7 +26,8 @@ public class MeleeSpearIronFire {
             entityDamage.append(",").append(de);
             blockDamage.append(",").append(db);
             String replace = MELEE_IRON_AXE_BLEED.replace("MarisaWeaponFlag_RANK", String.valueOf(i))
-                    .replace("MarisaWeaponFlag_T3_TAG", i >= 9 ? T3_TAG_2 : T1_TAG)
+                    .replace("MarisaWeaponFlag_Group", i >= 9 ? GROUP_MARISA_3 : i >= 5 ? GROUP_MARISA_2 : GROUP_MARISA_1)
+                    .replace("MarisaWeaponFlag_T3_TAG", i >= 9 ? T3_TAG : T1_TAG)
                     .replace("MarisaWeaponFlag_CustomIconTint", Constants.RANK_COLOR_LIST.get(i - 1))
                     .replace("MarisaWeaponFlag_EconomicValue", Constants.RANK_ECONOMIC_LIST.get(i - 1))
                     .replace("MarisaWeaponFlag_Material", Constants.RANK_MATERIAL_LIST.get(i - 1))
@@ -71,15 +72,15 @@ public class MeleeSpearIronFire {
 
     // 体力消耗
     public static final int[] RANK_STAMINA_LOSS_PRIMARY = new int[]{10, 20, 30};
-    public static final int[] RANK_STAMINA_LOSS_SECONDARY = new int[]{10, 20, 30};
+    public static final int[] RANK_STAMINA_LOSS_SECONDARY = new int[]{20, 40, 60};
 
     // 模型
-    public static final String RANK_MARISA_CUSTOMICON_1 = "meleeWpnSpearT1IronSpear";
-    public static final String RANK_MARISA_CUSTOMICON_2 = "meleeWpnSpearT3SteelSpear";
+    public static final String RANK_MARISA_CUSTOMICON_1 = "meleeWpnClubT1BaseballBat";
+    public static final String RANK_MARISA_CUSTOMICON_2 = "meleeWpnClubT3SteelClub";
 
     // 武器合成 星星
-    public static final String STAR_DEGRADATION_A = "<passive_effect name=\"DegradationMax\" operation=\"base_set\" value=\"150,225\" tier=\"1,6\" tags=\"perkJavelinMaster\"/>";
-    public static final String STAR_DEGRADATION_B = "<passive_effect name=\"DegradationMax\" operation=\"base_set\" value=\"1,165,180,195,210,225\" tier=\"1,2,3,4,5,6\" tags=\"perkJavelinMaster\"/>";
+    public static final String STAR_DEGRADATION_A = "<passive_effect name=\"DegradationMax\" operation=\"base_set\" value=\"150,225\" tier=\"1,6\" tags=\"perkPummelPete\"/>";
+    public static final String STAR_DEGRADATION_B = "<passive_effect name=\"DegradationMax\" operation=\"base_set\" value=\"1,165,180,195,210,225\" tier=\"1,2,3,4,5,6\" tags=\"perkPummelPete\"/>";
     public static final String STAR_STATS = "\n\n" +
             "            <stats>\n" +
             "                <!-- Base_Random_Roll -->\n" +
@@ -94,16 +95,22 @@ public class MeleeSpearIronFire {
             "                <stat name=\"StaminaLoss\" value=\"1,0,1,-.3,-.01\"/>\n" +
             "            </stats>";
 
+    // 武器分组
+    public static final String GROUP_MARISA_1 = "<property name=\"Group\" value=\"Ammo/Weapons,Melee Weapons,MarisaWeapon/T1\"/>";
+    public static final String GROUP_MARISA_2 = "<property name=\"Group\" value=\"Ammo/Weapons,Melee Weapons,MarisaWeapon/T2\"/>";
+    public static final String GROUP_MARISA_3 = "<property name=\"Group\" value=\"Ammo/Weapons,Melee Weapons,MarisaWeapon/T3\"/>";
+
     // 狂化Tag
-    public static final String T1_TAG = "\n\t        <property name=\"Tags\" value=\"melee,grunting,medium,weapon,meleeWeapon,longShaft,attPerception,perkJavelinMaster,perkFlurryOfPerception,canHaveCosmetic,spearSkill,scrap100\"/>";
-    public static final String T3_TAG = "\n\t        <property name=\"Tags\" value=\"melee,grunting,medium,weapon,meleeWeapon,longShaft,attPerception,perkJavelinMaster,perkFlurryOfPerception,canHaveCosmetic,spearSkill,scrap100,PerkT3Marisa\"/>";
-    public static final String T3_TAG_2 = "\n\t        <property name=\"Tags\" value=\"melee,grunting,medium,weapon,meleeWeapon,longShaft,attPerception,perkJavelinMaster,perkFlurryOfPerception,canHaveCosmetic,spearSkill,PerkT3Marisa\"/>";
+    public static final String T1_TAG = "<property name=\"Tags\" value=\"blunt,club,melee,grunting,light,longShaft,perkFlurryOfStrength,weapon,meleeWeapon,attStrength,perkPummelPete,canHaveCosmetic,clubSkill\"/>";
+    public static final String T3_TAG = "<property name=\"Tags\" value=\"blunt,club,melee,grunting,light,longShaft,perkFlurryOfStrength,weapon,meleeWeapon,attStrength,perkPummelPete,canHaveCosmetic,clubSkill,PerkT3Marisa\"/>";
 
     // item
-    public static final String MELEE_IRON_AXE_BLEED = "        <item name=\"MeleeSpearIronFireSMarisaWeaponFlag_RANK\">\n" +
+    public static final String MELEE_IRON_AXE_BLEED = "        <item name=\"MeleeClubBaseballBatFireSMarisaWeaponFlag_RANK\">\n" +
             "            <property name=\"UnlockedBy\" value=\"craftingEquipment\"/>\n" +
             "            <property name=\"TraderStageTemplate\" value=\"baseTier2\"/>\n" +
-            "            <property name=\"Extends\" value=\"MarisaWeaponFlag_Extends\"/>MarisaWeaponFlag_T3_TAG\n" +
+            "            <property name=\"Extends\" value=\"MarisaWeaponFlag_Extends\"/>\n" +
+            "            MarisaWeaponFlag_Group\n" +
+            "            MarisaWeaponFlag_T3_TAG\n" +
             "            <property name=\"DisplayType\" value=\"ui_weapon_melee_marisa_fire\"/>\n" +
             "            <property name=\"SellableToTrader\" value=\"false\"/>\n" +
             "            <property name=\"CustomIcon\" value=\"MarisaWeaponFlag_CustomIcon\"/>\n" +
@@ -112,20 +119,21 @@ public class MeleeSpearIronFire {
             "            <property name=\"Material\" value=\"MarisaWeaponFlag_Material\"/>\n" +
             "            <property name=\"Weight\" value=\"MarisaWeaponFlag_Weight\"/>MarisaWeaponFlag_StarStats\n" +
             "\n" +
-            "            <effect_group name=\"MeleeSpearIronFireSMarisaWeaponFlag_RANK\">\n" +
-            "                <passive_effect name=\"AttacksPerMinute\" operation=\"base_set\" value=\"60\" tags=\"perkJavelinMaster,perkFlurryOfPerception\"/>\n" +
+            "            <effect_group name=\"MeleeClubBaseballBatFireSMarisaWeaponFlag_RANK\">\n" +
+            "                <passive_effect name=\"AttacksPerMinute\" operation=\"base_set\" value=\"60\" tags=\"perkPummelPete,perkFlurryOfStrength\"/>\n" +
             "                <passive_effect name=\"StaminaLoss\" operation=\"base_set\" value=\"MarisaWeaponFlag_StaminaLossPrimary\" tags=\"primary\"/>\n" +
             "                MarisaWeaponFlag_StarDegradation\n" +
-            "                <passive_effect name=\"DegradationPerUse\" operation=\"base_set\" value=\"1\" tags=\"perkJavelinMaster\"/>\n" +
-            "                <passive_effect name=\"BlockRange\" operation=\"base_set\" value=\"5\" tags=\"perkJavelinMaster\"/>\n" +
+            "                <passive_effect name=\"DegradationPerUse\" operation=\"base_set\" value=\"1\" tags=\"perkPummelPete\"/>\n" +
+            "                <passive_effect name=\"MaxRange\" operation=\"base_set\" value=\"2.4\" tags=\"perkPummelPete\"/>\n" +
+            "                <passive_effect name=\"BlockRange\" operation=\"base_set\" value=\"3\" tags=\"perkPummelPete\"/>\n" +
             "                <passive_effect name=\"ModSlots\" operation=\"base_set\" value=\"MarisaWeaponFlag_ModSlots\"/>\n" +
-            "                <passive_effect name=\"EntityDamage\" operation=\"base_set\" value=\"MarisaWeaponFlag_EntityDamage\" tags=\"perkJavelinMaster\"/>\n" +
-            "                <passive_effect name=\"EntityDamage\" operation=\"base_add\" value=\"MarisaWeaponFlag_EntityDamageTier\" tier=\"1,6\" tags=\"perkJavelinMaster\"/>\n" +
-            "                <passive_effect name=\"BlockDamage\" operation=\"base_set\" value=\"MarisaWeaponFlag_BlockDamage\" tags=\"perkJavelinMaster\"/>\n" +
-            "                <passive_effect name=\"BlockDamage\" operation=\"base_add\" value=\"MarisaWeaponFlag_BlockDamageTier\" tier=\"1,6\" tags=\"perkJavelinMaster\"/>\n" +
-            "                <passive_effect name=\"DamageModifier\" operation=\"perc_add\" value=\"-.8\" tags=\"wood\"/>\n" +
-            "                <passive_effect name=\"DamageModifier\" operation=\"perc_add\" value=\"-.9\" tags=\"stone\"/>\n" +
-            "                <passive_effect name=\"DamageModifier\" operation=\"perc_add\" value=\"-.9\" tags=\"metal\"/>\n" +
+            "                <passive_effect name=\"EntityDamage\" operation=\"base_set\" value=\"MarisaWeaponFlag_EntityDamage\" tags=\"perkPummelPete\"/> <!-- meleeWpnClubT1BaseballBat -->\n" +
+            "                <passive_effect name=\"EntityDamage\" operation=\"base_add\" value=\"MarisaWeaponFlag_EntityDamageTier\" tier=\"1,6\" tags=\"perkPummelPete\"/>\n" +
+            "                <passive_effect name=\"BlockDamage\" operation=\"base_set\" value=\"MarisaWeaponFlag_BlockDamage\" tags=\"perkPummelPete\"/>\n" +
+            "                <passive_effect name=\"BlockDamage\" operation=\"base_add\" value=\"MarisaWeaponFlag_BlockDamageTier\" tier=\"1,6\" tags=\"perkPummelPete\"/>\n" +
+            "                <passive_effect name=\"DamageModifier\" operation=\"perc_add\" value=\"-.5\" tags=\"earth\"/>\n" +
+            "                <passive_effect name=\"DamageModifier\" operation=\"perc_add\" value=\"-.5\" tags=\"stone\"/>\n" +
+            "                <passive_effect name=\"DamageModifier\" operation=\"perc_add\" value=\"-.5\" tags=\"metal\"/>\n" +
             "                <passive_effect name=\"HarvestCount\" operation=\"base_add\" value=\"-.75\" tags=\"allHarvest\"/>\n" +
             "                <passive_effect name=\"HarvestCount\" operation=\"base_add\" value=\"-.75\" tags=\"allToolsHarvest\"/>\n" +
             "                <passive_effect name=\"HarvestCount\" operation=\"base_add\" value=\"-.75\" tags=\"oreWoodHarvest\"/>\n" +

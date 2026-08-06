@@ -1,4 +1,4 @@
-package ume.marisa.iridescent.items.weapon;
+package ume.marisa.iridescent.items.weapon.melee;
 
 import ume.marisa.iridescent.constant.Constants;
 import ume.marisa.iridescent.utils.WriteToFile;
@@ -26,7 +26,8 @@ public class MeleeKnucklesIronShocked {
             entityDamage.append(",").append(de);
             blockDamage.append(",").append(db);
             String replace = MELEE_IRON_AXE_BLEED.replace("MarisaWeaponFlag_RANK", String.valueOf(i))
-                    .replace("MarisaWeaponFlag_T3_TAG", i <= 8 ? T1_TAG : T3_TAG_2)
+                    .replace("MarisaWeaponFlag_Group", i >= 9 ? GROUP_MARISA_3 : i >= 5 ? GROUP_MARISA_2 : GROUP_MARISA_1)
+                    .replace("MarisaWeaponFlag_T3_TAG", i >= 9 ? T3_TAG : T1_TAG)
                     .replace("MarisaWeaponFlag_CustomIconTint", Constants.RANK_COLOR_LIST.get(i - 1))
                     .replace("MarisaWeaponFlag_EconomicValue", Constants.RANK_ECONOMIC_LIST.get(i - 1))
                     .replace("MarisaWeaponFlag_Material", Constants.RANK_MATERIAL_LIST.get(i - 1))
@@ -97,16 +98,22 @@ public class MeleeKnucklesIronShocked {
             "                <stat name=\"StaminaLoss\" value=\"1,0,1,-.3,-.01\"/>\n" +
             "            </stats>";
 
+    // 武器分组
+    public static final String GROUP_MARISA_1 = "<property name=\"Group\" value=\"Ammo/Weapons,Melee Weapons,MarisaWeapon/T1\"/>";
+    public static final String GROUP_MARISA_2 = "<property name=\"Group\" value=\"Ammo/Weapons,Melee Weapons,MarisaWeapon/T2\"/>";
+    public static final String GROUP_MARISA_3 = "<property name=\"Group\" value=\"Ammo/Weapons,Melee Weapons,MarisaWeapon/T3\"/>";
+
     // 狂化Tag
     public static final String T1_TAG = "";
-    public static final String T3_TAG = "\n\t        <property name=\"Tags\" value=\"blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,noBlades,canHaveCosmetic,knuckleSkill,PerkT3Marisa\"/>\"/>";
-    public static final String T3_TAG_2 = "\n\t        <property name=\"Tags\" value=\"blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval,PerkT3Marisa\"/>";
+    public static final String T3_TAG = "<property name=\"Tags\" value=\"blunt,melee,grunting,light,perkFlurryOfFortitude,weapon,attFortitude,perkBrawler,canHaveCosmetic,knuckleSkill,corpseRemoval,PerkT3Marisa\"/>";
 
     // item
     public static final String MELEE_IRON_AXE_BLEED = "        <item name=\"MeleeKnucklesIronShockedSMarisaWeaponFlag_RANK\">\n" +
             "            <property name=\"UnlockedBy\" value=\"craftingEquipment\"/>\n" +
             "            <property name=\"TraderStageTemplate\" value=\"baseTier2\"/>\n" +
-            "            <property name=\"Extends\" value=\"MarisaWeaponFlag_Extends\"/>MarisaWeaponFlag_T3_TAG\n" +
+            "            <property name=\"Extends\" value=\"MarisaWeaponFlag_Extends\"/>\n" +
+            "            MarisaWeaponFlag_Group\n" +
+            "            MarisaWeaponFlag_T3_TAG\n" +
             "            <property name=\"DisplayType\" value=\"ui_weapon_melee_marisa_shocked\"/>\n" +
             "            <property name=\"SellableToTrader\" value=\"false\"/>\n" +
             "            <property name=\"CustomIcon\" value=\"MarisaWeaponFlag_CustomIcon\"/>\n" +
