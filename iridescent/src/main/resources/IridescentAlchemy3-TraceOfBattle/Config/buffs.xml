@@ -7298,122 +7298,84 @@
 				<passive_effect name="HealthChangeOT" operation="base_subtract" value="2"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT base">
-				<requirement name="!EntityTagCompare" tags="trader,player,feral,radiated,charged,infernal,crystallization,berserk,bossMarisa"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="20">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="20"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="60">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="60"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<requirement name="!EntityTagCompare" tags="trader,player"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="20"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="20"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT feral">
 				<requirement name="EntityTagCompare" tags="feral"/>
-				<requirement name="!EntityTagCompare" tags="radiated,charged,infernal,crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="30">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="30"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="90">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="90"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="30"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="30"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT radiated">
 				<requirement name="EntityTagCompare" tags="radiated"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="40">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="40"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="40"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT charged">
 				<requirement name="EntityTagCompare" tags="charged"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="40">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="40"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="40"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT infernal">
 				<requirement name="EntityTagCompare" tags="infernal"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="40">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="40"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="40"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT crystallization">
 				<requirement name="EntityTagCompare" tags="crystallization"/>
-				<requirement name="!EntityTagCompare" tags="berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="60">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="60"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="180">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="180"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="60"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="60"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT berserk">
 				<requirement name="EntityTagCompare" tags="berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="80">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="80"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="240">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="240"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="80"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="80"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT corrupted">
+				<requirement name="EntityTagCompare" tags="corrupted"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="160"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="160"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
 				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="40">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="40"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="40"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT crystallization bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
 				<requirement name="EntityTagCompare" tags="crystallization"/>
-				<requirement name="!EntityTagCompare" tags="berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="360">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="360"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="120"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="120"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT berserk bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
 				<requirement name="EntityTagCompare" tags="berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="240">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="240"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="720">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="720"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="240"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="240"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT corrupted bossMarisa">
+				<requirement name="EntityTagCompare" tags="bossMarisa"/>
+				<requirement name="EntityTagCompare" tags="corrupted"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="480"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="set" value="480"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT Enemy HealthChangeOT">
+				<!-- 倍数 -->
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmountMultiply" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmountMultiply" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmountMultiply" operation="add" value="2">
 					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmountMultiply" operation="add" value="2">
+					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
+				</triggered_effect>
+				<!-- 结果 -->
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="multiply" value="@$buffInjuryBleedingEnemyAmountMultiply"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffInjuryBleedingEnemyAmount" operation="multiply" value="@$buffInjuryBleedingEnemyAmountMultiply"/>
+				<passive_effect name="HealthChangeOT" operation="base_subtract" value="@$buffInjuryBleedingEnemyAmount">
+					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="@$buffInjuryBleedingEnemyAmount"/>
 				</passive_effect>
 			</effect_group>
 
@@ -7512,122 +7474,84 @@
 				<passive_effect name="HealthChangeOT" operation="base_subtract" value="4"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT base">
-				<requirement name="!EntityTagCompare" tags="trader,player,feral,radiated,charged,infernal,crystallization,berserk,bossMarisa"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="20">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="20"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="60">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="60"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<requirement name="!EntityTagCompare" tags="trader,player"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="20"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="20"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT feral">
 				<requirement name="EntityTagCompare" tags="feral"/>
-				<requirement name="!EntityTagCompare" tags="radiated,charged,infernal,crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="30">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="30"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="90">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="90"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="30"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="30"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT radiated">
 				<requirement name="EntityTagCompare" tags="radiated"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="40">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="40"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="40"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT charged">
 				<requirement name="EntityTagCompare" tags="charged"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="40">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="40"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="40"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT infernal">
 				<requirement name="EntityTagCompare" tags="infernal"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="40">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="40"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="40"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT crystallization">
 				<requirement name="EntityTagCompare" tags="crystallization"/>
-				<requirement name="!EntityTagCompare" tags="berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="60">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="60"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="180">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="180"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="60"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="60"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT berserk">
 				<requirement name="EntityTagCompare" tags="berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="80">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="80"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="240">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="240"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="80"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="80"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT corrupted">
+				<requirement name="EntityTagCompare" tags="corrupted"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="160"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="160"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
 				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="40">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="40"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="40"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT crystallization bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
 				<requirement name="EntityTagCompare" tags="crystallization"/>
-				<requirement name="!EntityTagCompare" tags="berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="120">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="120"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="360">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="360"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
-				</passive_effect>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="120"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="120"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT berserk bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
 				<requirement name="EntityTagCompare" tags="berserk"/>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="240">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="240"/>
-					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="LT" value="4"/>
-				</passive_effect>
-				<passive_effect name="HealthChangeOT" operation="base_subtract" value="720">
-					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="720"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="240"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="240"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT corrupted bossMarisa">
+				<requirement name="EntityTagCompare" tags="bossMarisa"/>
+				<requirement name="EntityTagCompare" tags="corrupted"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="480"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="set" value="480"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT Enemy HealthChangeOT">
+				<!-- 倍数 -->
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmountMultiply" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmountMultiply" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmountMultiply" operation="add" value="2">
 					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
+				</triggered_effect>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmountMultiply" operation="add" value="2">
+					<requirement name="CVarCompare" cvar="marisaMeleeStunBatonAttacked" operation="GTE" value="4"/>
+				</triggered_effect>
+				<!-- 结果 -->
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="multiply" value="@$buffRadiationPoolEnemyAmountMultiply"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffRadiationPoolEnemyAmount" operation="multiply" value="@$buffRadiationPoolEnemyAmountMultiply"/>
+				<passive_effect name="HealthChangeOT" operation="base_subtract" value="@$buffRadiationPoolEnemyAmount">
+					<requirement name="StatCompareCurrent" stat="Health" operation="GT" value="@$buffRadiationPoolEnemyAmount"/>
 				</passive_effect>
 			</effect_group>
 
@@ -7775,37 +7699,32 @@
 				<passive_effect name="HealthChangeOT" operation="base_subtract" value="2"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT base">
-				<requirement name="!EntityTagCompare" tags="trader,player,feral,radiated,charged,infernal,crystallization,berserk,bossMarisa"/>
+				<requirement name="!EntityTagCompare" tags="trader,player"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="20"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="20"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT feral">
 				<requirement name="EntityTagCompare" tags="feral"/>
-				<requirement name="!EntityTagCompare" tags="radiated,charged,infernal,crystallization,berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="30"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="30"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT radiated">
 				<requirement name="EntityTagCompare" tags="radiated"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="40"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT charged">
 				<requirement name="EntityTagCompare" tags="charged"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="40"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT infernal">
 				<requirement name="EntityTagCompare" tags="infernal"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="40"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT crystallization">
 				<requirement name="EntityTagCompare" tags="crystallization"/>
-				<requirement name="!EntityTagCompare" tags="berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="60"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="60"/>
 			</effect_group>
@@ -7813,6 +7732,11 @@
 				<requirement name="EntityTagCompare" tags="berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="80"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="80"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT corrupted">
+				<requirement name="EntityTagCompare" tags="corrupted"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="160"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="160"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
@@ -7823,7 +7747,6 @@
 			<effect_group name="HealthChangeOT crystallization bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
 				<requirement name="EntityTagCompare" tags="crystallization"/>
-				<requirement name="!EntityTagCompare" tags="berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="120"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="120"/>
 			</effect_group>
@@ -7832,6 +7755,12 @@
 				<requirement name="EntityTagCompare" tags="berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="240"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="240"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT corrupted bossMarisa">
+				<requirement name="EntityTagCompare" tags="bossMarisa"/>
+				<requirement name="EntityTagCompare" tags="corrupted"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="480"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffIsOnFireEnemyAmount" operation="set" value="480"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT Enemy HealthChangeOT">
 				<!-- 倍数 -->
@@ -7993,37 +7922,32 @@
 				<passive_effect name="HealthChangeOT" operation="base_subtract" value="10"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT base">
-				<requirement name="!EntityTagCompare" tags="trader,player,feral,radiated,charged,infernal,crystallization,berserk,bossMarisa"/>
+				<requirement name="!EntityTagCompare" tags="trader,player"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="20"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="20"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT feral">
 				<requirement name="EntityTagCompare" tags="feral"/>
-				<requirement name="!EntityTagCompare" tags="radiated,charged,infernal,crystallization,berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="30"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="30"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT radiated">
 				<requirement name="EntityTagCompare" tags="radiated"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="40"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT charged">
 				<requirement name="EntityTagCompare" tags="charged"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="40"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT infernal">
 				<requirement name="EntityTagCompare" tags="infernal"/>
-				<requirement name="!EntityTagCompare" tags="crystallization,berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="40"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="40"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT crystallization">
 				<requirement name="EntityTagCompare" tags="crystallization"/>
-				<requirement name="!EntityTagCompare" tags="berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="60"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="60"/>
 			</effect_group>
@@ -8031,6 +7955,11 @@
 				<requirement name="EntityTagCompare" tags="berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="80"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="80"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT corrupted">
+				<requirement name="EntityTagCompare" tags="corrupted"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="160"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="160"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
@@ -8041,7 +7970,6 @@
 			<effect_group name="HealthChangeOT crystallization bossMarisa">
 				<requirement name="EntityTagCompare" tags="bossMarisa"/>
 				<requirement name="EntityTagCompare" tags="crystallization"/>
-				<requirement name="!EntityTagCompare" tags="berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="120"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="120"/>
 			</effect_group>
@@ -8050,6 +7978,12 @@
 				<requirement name="EntityTagCompare" tags="berserk"/>
 				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="240"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="240"/>
+			</effect_group>
+			<effect_group name="HealthChangeOT corrupted bossMarisa">
+				<requirement name="EntityTagCompare" tags="bossMarisa"/>
+				<requirement name="EntityTagCompare" tags="corrupted"/>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="480"/>
+				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$buffShockedEnemyAmount" operation="set" value="480"/>
 			</effect_group>
 			<effect_group name="HealthChangeOT Enemy HealthChangeOT">
 				<!-- 倍数 -->
