@@ -2449,7 +2449,6 @@
             <property name="Class" value="Workstation"/>
             <property class="Workstation">
                 <property name="Modules" value="output"/>
-                <property name="CraftingAreaRecipes" value="player,workbench"/>
             </property>
             <property name="UnlockedBy" value="craftingWorkstations"/>
             <!-- UI_Info -->
@@ -2484,12 +2483,8 @@
             <property class="RepairItems">
                 <property name="resourceScrapIron" value="150"/>
             </property>
-            <drop event="Harvest" name="resourceScrapIron" count="200" tag="allHarvest,perkJunkMiner"/>
-            <drop event="Harvest" name="resourceWood" count="20" tag="allHarvest,lumberjackHarvest,perkJunkMiner"/>
-            <drop event="Harvest" name="terrStone" count="0" tool_category="Disassemble"/>
-            <drop event="Harvest" name="resourceForgedIron" count="10" tag="salvageHarvest"/>
-            <drop event="Harvest" name="resourceMechanicalParts" count="8" tag="salvageHarvest"/>
-            <drop event="Harvest" name="resourceWood" count="20" tag="salvageHarvest"/>
+            <drop event="Harvest" name="resourceScrapIron" count="100" tag="allHarvest,perkJunkMiner"/>
+            <drop event="Harvest" name="resourceScrapIron" count="50" tag="salvageHarvest"/>
             <drop event="Destroy" count="0"/>
             <drop event="Fall" name="terrDestroyedWoodDebris" count="1" prob="0.75" stick_chance="1"/>
             <!-- Sorting -->
@@ -2510,7 +2505,6 @@
             <property name="Class" value="Workstation"/>
             <property class="Workstation">
                 <property name="Modules" value="output"/>
-                <property name="CraftingAreaRecipes" value="player,workbench"/>
             </property>
             <property name="UnlockedBy" value="craftingWorkstations"/>
             <!-- UI_Info -->
@@ -2545,17 +2539,74 @@
             <property class="RepairItems">
                 <property name="resourceWood" value="150"/>
             </property>
-            <drop event="Harvest" name="resourceScrapIron" count="200" tag="allHarvest,perkJunkMiner"/>
-            <drop event="Harvest" name="resourceWood" count="20" tag="allHarvest,lumberjackHarvest,perkJunkMiner"/>
-            <drop event="Harvest" name="terrStone" count="0" tool_category="Disassemble"/>
-            <drop event="Harvest" name="resourceForgedIron" count="10" tag="salvageHarvest"/>
-            <drop event="Harvest" name="resourceMechanicalParts" count="8" tag="salvageHarvest"/>
-            <drop event="Harvest" name="resourceWood" count="20" tag="salvageHarvest"/>
+            <drop event="Harvest" name="resourceWood" count="100" tag="allHarvest,lumberjackHarvest,perkJunkMiner"/>
+            <drop event="Harvest" name="resourceWood" count="50" tag="salvageHarvest"/>
             <drop event="Destroy" count="0"/>
             <drop event="Fall" name="terrDestroyedWoodDebris" count="1" prob="0.75" stick_chance="1"/>
             <!-- Sorting -->
             <property name="SortOrder1" value="B281"/>
-            <property name="SortOrder2" value="0702"/>
+            <property name="SortOrder2" value="0703"/>
+            <property name="Group" value="Limited,Building,TCScience,advBuilding"/>
+            <property name="Tags" value="workstationSkill,twitch_workstation"/>
+            <property name="FilterTags" value="MC_playerBlocks,SC_decor"/>
+            <property name="SoundPickup" value="workbench_grab"/>
+            <property name="SoundPlace" value="workbench_place"/>
+        </block>
+
+    </append>
+
+    <!--*** 添加 木熊嗷呜呜 -->
+    <append xpath="/blocks">
+
+        <!-- 木熊嗷呜呜 -->
+        <block name="MarisaWoodenBearLuckStation">
+            <property name="DescriptionKey" value="MarisaWoodenBearLuckStationDesc"/>
+            <property name="CustomIcon" value="woodenBear"/>
+            <!-- Class -->
+            <property name="Class" value="Workstation"/>
+            <property class="Workstation">
+                <property name="Modules" value="output"/>
+            </property>
+            <!-- UI_Info -->
+            <property name="CreativeMode" value="Player"/>
+            <property name="DisplayType" value="blockMulti"/>
+            <property name="WorkstationIcon" value="ui_game_symbol_tracking_bear"/>
+            <property name="Stacknumber" value="1"/>
+            <!-- Visual -->
+            <property name="Material" value="Mwood_weak"/>
+            <property name="Shape" value="ModelEntity"/>
+            <property name="Model" value="@:Entities/Commercial/WoodenBearPrefab.prefab"/>
+            <property name="MultiBlockDim" value="1,2,1"/>
+            <property name="ModelOffset" value="0,0,0"/>
+            <property name="ImposterDontBlock" value="true"/>
+            <property name="WaterFlow" value="permitted"/>
+            <!-- Placement -->
+            <property name="Place" value="TowardsPlacerInverted"/>
+            <property name="OnlySimpleRotations" value="true"/>
+            <property name="IsTerrainDecoration" value="true"/>
+            <property name="StabilitySupport" value="true"/>
+            <!-- Value -->
+            <property name="Weight" value="0"/>
+            <property name="EconomicValue" value="100"/>
+            <property name="TraderStageTemplate" value="midTier1"/><!-- workbench -->
+            <!-- Interaction -->
+            <property name="MaxDamage" value="800"/>
+            <property name="HeatMapStrength" value="5"/>
+            <property name="HeatMapTime" value="5000"/>
+            <property name="HeatMapFrequency" value="1000"/>
+            <property name="OpenSound" value="open_workbench"/>
+            <property name="CloseSound" value="close_workbench"/>
+            <property name="TakeDelay" value="15"/>
+            <property class="RepairItems">
+                <property name="resourceWood" value="7"/>
+            </property>
+            <drop event="Harvest" name="resourceWood" count="5" tag="allHarvest,lumberjackHarvest,perkJunkMiner"/>
+            <drop event="Harvest" name="resourceWood" count="2" tag="salvageHarvest"/>
+            <drop event="Destroy" count="0"/>
+            <drop event="Fall" name="terrDestroyedWoodDebris" count="1" prob="0.75" stick_chance="1"/>
+            <!-- Sorting -->
+            <property name="SortOrder1" value="B281"/>
+            <property name="SortOrder2" value="0721"/>
             <property name="Group" value="Limited,Building,TCScience,advBuilding"/>
             <property name="Tags" value="workstationSkill,twitch_workstation"/>
             <property name="FilterTags" value="MC_playerBlocks,SC_decor"/>
