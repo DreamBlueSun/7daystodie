@@ -2926,6 +2926,32 @@
                 <effect_description level="2" desc_key="perkMarisaProfessionVampireRank2Desc" long_desc_key="perkMarisaProfessionVampireRank2LongDesc"/>
             </effect_group>
         </perk>
+        <!-- ** 掘金 -->
+        <perk name="perkMarisaCopperSmeltingWorker" parent="skillIridescentProfession" name_key="perkMarisaCopperSmeltingWorkerName" desc_key="perkMarisaCopperSmeltingWorkerDesc" icon="ui_game_symbol_character" max_level="2" base_skill_point_cost="1">
+            <level_requirements level="1"><requirement name="CVarCompare" cvar=".canPerkMarisaCopperSmeltingWorker" operation="GTE" value="1" desc_key="reqIridescentProfessionLvOther0"/></level_requirements>
+            <level_requirements level="2">
+                <requirement name="CVarCompare" cvar=".canPerkMarisaCopperSmeltingWorker" operation="GTE" value="1" desc_key="reqIridescentProfessionLvOther0"/>
+                <requirement name="CVarCompare" cvar="PerkMarisaProfessionLv" operation="GTE" value="2" desc_key="reqIridescentProfessionLv2"/>
+            </level_requirements>
+
+            <effect_group>
+                <effect_description level="1" desc_key="perkMarisaCopperSmeltingWorkerRank1Desc" long_desc_key="perkMarisaCopperSmeltingWorkerRank1LongDesc"/>
+                <effect_description level="2" desc_key="perkMarisaCopperSmeltingWorkerRank2Desc" long_desc_key="perkMarisaCopperSmeltingWorkerRank2LongDesc"/>
+            </effect_group>
+        </perk>
+        <!-- ** 舞者 -->
+        <perk name="perkMarisaPowerAndDownDamager" parent="skillIridescentProfession" name_key="perkMarisaPowerAndDownDamagerName" desc_key="perkMarisaPowerAndDownDamagerDesc" icon="ui_game_symbol_character" max_level="2" base_skill_point_cost="1">
+            <level_requirements level="1"><requirement name="CVarCompare" cvar=".canPerkMarisaPowerAndDownDamager" operation="GTE" value="1" desc_key="reqIridescentProfessionLvOther0"/></level_requirements>
+            <level_requirements level="2">
+                <requirement name="CVarCompare" cvar=".canPerkMarisaPowerAndDownDamager" operation="GTE" value="1" desc_key="reqIridescentProfessionLvOther0"/>
+                <requirement name="CVarCompare" cvar="PerkMarisaProfessionLv" operation="GTE" value="2" desc_key="reqIridescentProfessionLv2"/>
+            </level_requirements>
+
+            <effect_group>
+                <effect_description level="1" desc_key="perkMarisaPowerAndDownDamagerRank1Desc" long_desc_key="perkMarisaPowerAndDownDamagerRank1LongDesc"/>
+                <effect_description level="2" desc_key="perkMarisaPowerAndDownDamagerRank2Desc" long_desc_key="perkMarisaPowerAndDownDamagerRank2LongDesc"/>
+            </effect_group>
+        </perk>
 
     </append>
 
@@ -3255,12 +3281,21 @@
             </effect_group>
         </perk>
         <!-- ** 佯动攻击 -->
-        <perk name="perkMarisaFeint" parent="skillIridescentIntensify" name_key="perkMarisaFeintName" desc_key="perkMarisaFeintDesc" icon="ui_game_symbol_diamond" max_level="1" base_skill_point_cost="30">
+        <perk name="perkMarisaFeint" parent="skillIridescentIntensify" name_key="perkMarisaFeintName" desc_key="perkMarisaFeintDesc" icon="ui_game_symbol_diamond" max_level="2" base_skill_point_cost="30">
             <level_requirements level="1"><requirement name="ProgressionLevel" progression_name="attGeneralPerks" operation="GTE" value="1" desc_key="reqIridescentLevel01"/></level_requirements>
+            <level_requirements level="2"><requirement name="ProgressionLevel" progression_name="attGeneralPerks" operation="GTE" value="1" desc_key="reqIridescentLevel01"/></level_requirements>
 
             <effect_group>
                 <requirement name="ProgressionLevel" progression_name="perkMarisaFeint" operation="GTE" value="1"/>
                 <triggered_effect trigger="onSelfPrimaryActionStart" action="AddBuff" buff="buffPerkMarisaFeint"/>
+            </effect_group>
+            <effect_group>
+                <passive_effect name="EntityDamage" operation="base_add" level="1,2" value="0,15" tags="perkDeadEye,perkJavelinMaster,perkSalvageOperations,perkPummelPete,perkSkullCrusher,perkMiner69r,perkBrawler,perkMachineGunner,perkArchery,perkGunslinger,perkDeepCuts,perkElectrocutioner"/>
+                <passive_effect name="EntityDamage" operation="base_add" level="1,2" value="0,15" tags="perkBoomstick,perkTurrets"/>
+                <passive_effect name="EntityDamage" operation="perc_add" level="1,2" value="0,.15"/>
+                <passive_effect name="EntityDamage" operation="perc_add" level="1,2" value="0,.15" tags="secondary">
+                    <requirement name="!HoldingItemHasTags" tags="perkBrawler"/>
+                </passive_effect>
             </effect_group>
 
             <effect_group>
