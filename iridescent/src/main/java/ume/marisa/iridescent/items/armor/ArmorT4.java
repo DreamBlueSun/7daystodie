@@ -40,13 +40,13 @@ public class ArmorT4 {
         for (KV<String, Constants.Zombie> zombie : list) {
             String name = zombie.getK().replace("zombie", "");
             ArmorInfo info = SKILL_INFO.get(name);
-            if ("ResearchInstituteLeader".equals(name)) break;
+            if ("ResearchInstituteLeader".equals(name)) continue;
             String replace = armor
                     .replace("T1", "T4")
                     .replace("iridescentPerksGroupT4", "iridescentPerksGroupT3")
                     .replace("Arlene", name)
                     .replace("阿琳", zombie.getV().getLocation())
-                    .replace("MarisaArmorFlag_Group", "MarisaArmor/T4")
+                    .replace("MarisaArmorFlag_Group", "Devil".equals(name) ? "MarisaArmor/S" : "MarisaArmor/T4")
                     .replace("MarisaArmorFlag_ModSlots_1", info.slot1)
                     .replace("MarisaArmorFlag_ModSlots_2", info.slot2)
                     .replace("MarisaArmorFlag_ModSlots_3", info.slot3)
@@ -57,7 +57,7 @@ public class ArmorT4 {
                     .replace("MarisaArmorFlag_IridescentPerks_Replace_Boots", info.skillBoots)
                     ;
             s.append(replace);
-            ArmorCheckHelper.check(zombie.getV(), info, NUM_SLOT, NUM_ONE, NUM_ALL, 3);
+            ArmorCheckHelper.check(zombie.getV(), info, NUM_SLOT, NUM_ONE, NUM_ALL, "Devil".equals(name) ? 4 : 3);
         }
         WriteToFile.output(s.toString());
     }

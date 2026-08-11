@@ -68,6 +68,7 @@ public abstract class Constants {
                 ZOMBIES.add(KV.of(z[4], new Zombie(z[0], z[1], z[2], z[3], z[4], z[5])));
             }
             ZOMBIES.add(KV.of("ResearchInstituteLeader", new Constants.Zombie("晶石系统加倍", "RANK 4", "RANK 8", "RANK 12", "ResearchInstituteLeader", "院长")));
+            ZOMBIES.add(KV.of("Devil", new Constants.Zombie("继承\\n[00BFFF]后缀4件套[-]：超越", "RANK 4", "RANK 8", "RANK 12", "Devil", "恶魔")));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -478,6 +478,51 @@
 			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3SuitPerkMarisaMod2xStart"/>
 		</effect_group>
 
+		<!-- 添加 状态检查 继承 超越 -->
+		<effect_group>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3HelmetDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3OutfitDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3GlovesDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3BootsDevil" operation="GTE" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3SuitPerkMarisaSurpass"/>
+		</effect_group>
+		<effect_group>
+			<requirement name="NotHasBuff" buff="buffT3SuitPerkMarisaSurpass"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3HelmetDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3OutfitDevil" operation="GTE" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3SuitPerkMarisaInherit"/>
+		</effect_group>
+		<effect_group>
+			<requirement name="NotHasBuff" buff="buffT3SuitPerkMarisaSurpass"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3HelmetDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3GlovesDevil" operation="GTE" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3SuitPerkMarisaInherit"/>
+		</effect_group>
+		<effect_group>
+			<requirement name="NotHasBuff" buff="buffT3SuitPerkMarisaSurpass"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3HelmetDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3BootsDevil" operation="GTE" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3SuitPerkMarisaInherit"/>
+		</effect_group>
+		<effect_group>
+			<requirement name="NotHasBuff" buff="buffT3SuitPerkMarisaSurpass"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3OutfitDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3GlovesDevil" operation="GTE" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3SuitPerkMarisaInherit"/>
+		</effect_group>
+		<effect_group>
+			<requirement name="NotHasBuff" buff="buffT3SuitPerkMarisaSurpass"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3OutfitDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3BootsDevil" operation="GTE" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3SuitPerkMarisaInherit"/>
+		</effect_group>
+		<effect_group>
+			<requirement name="NotHasBuff" buff="buffT3SuitPerkMarisaSurpass"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3GlovesDevil" operation="GTE" value="1"/>
+			<requirement name="CVarCompare" cvar=".iridescentPerksGroupT3BootsDevil" operation="GTE" value="1"/>
+			<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3SuitPerkMarisaInherit"/>
+		</effect_group>
+
 		<!-- 添加 状态检查 极意 -->
 		<effect_group>
 			<requirement name="NotHasBuff" buff="buffT3SuitPerkMarisaCheck"/>
@@ -6233,6 +6278,97 @@
 		<buff name="buffT3SuitPerkMarisaMod2x" name_key="buffT3SuitPerkMarisaMod2xName" description_key="buffT3SuitPerkMarisaMod2xDesc" icon="ui_game_symbol_diamond" icon_color="0,191,255">
 			<stack_type value="replace"/>
 			<duration value="0"/>
+		</buff>
+
+		<!-- 继承 -->
+		<buff name="buffT3SuitPerkMarisaInherit" name_key="buffT3SuitPerkMarisaInheritName" description_key="buffT3SuitPerkMarisaInheritDesc" icon="ui_game_symbol_twitch_progression" icon_color="0,191,255">
+			<stack_type value="replace"/>
+			<duration value="3"/>
+			<effect_group>
+				<!-- ** 极意 精灵加护 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaDefensiveElf"/>
+				<!-- ** 极意 潜伏 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaSneakUp"/>
+				<!-- ** 极意 战魂 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaSpiritOfWar"/>
+				<!-- ** 极意 经验获取 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaKillExp"/>
+				<!-- ** 极意 挑战 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaChallenge"/>
+				<!-- ** 极意 燃血 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaBurnBlood"/>
+				<!-- ** 极意 精神抖擞 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaVitality"/>
+				<!-- ** 极意 力量解放 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaLiberationPower"/>
+				<!-- ** 极意 击晕术 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaStun"/>
+				<!-- ** 极意 玻璃大炮 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaPowerAndDown"/>
+				<!-- ** 极意 火场怪力 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaCrisisPower"/>
+				<!-- ** 极意 自动化指示 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaAutomatic"/>
+				<!-- ** 极意 生命提升 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaHealthMaxUp"/>
+				<!-- ** 极意 防御缓冲 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaDefensiveBuffer"/>
+				<!-- ** 极意 炸弹客 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaBomberman"/>
+				<!-- ** 极意 满足感 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaStuffed"/>
+				<!-- ** 极意 拾荒达人 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaTreasureHuntStar"/>
+				<!-- ** 极意 炼铜 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaCopperSmelting"/>
+			</effect_group>
+		</buff>
+		<!-- 超越 -->
+		<buff name="buffT3SuitPerkMarisaSurpass" name_key="buffT3SuitPerkMarisaSurpassName" description_key="buffT3SuitPerkMarisaSurpassDesc" icon="ui_game_symbol_twitch_progression" icon_color="0,191,255">
+			<stack_type value="replace"/>
+			<duration value="3"/>
+			<effect_group>
+				<!-- ** 极意 精灵加护 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaDefensiveElf"/>
+				<!-- ** 极意 潜伏 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaSneakUp"/>
+				<!-- ** 极意 战魂 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaSpiritOfWar"/>
+				<!-- ** 极意 经验获取 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaKillExp"/>
+				<!-- ** 极意 挑战 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaChallenge"/>
+				<!-- ** 极意 燃血 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaBurnBlood"/>
+				<!-- ** 极意 精神抖擞 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaVitality"/>
+				<!-- ** 极意 力量解放 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaLiberationPower"/>
+				<!-- ** 极意 击晕术 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaStun"/>
+				<!-- ** 极意 玻璃大炮 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaPowerAndDown"/>
+				<!-- ** 极意 火场怪力 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaCrisisPower"/>
+				<!-- ** 极意 自动化指示 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaAutomatic"/>
+				<!-- ** 极意 生命提升 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaHealthMaxUp"/>
+				<!-- ** 极意 防御缓冲 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaDefensiveBuffer"/>
+				<!-- ** 极意 炸弹客 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaBomberman"/>
+				<!-- ** 极意 满足感 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaStuffed"/>
+				<!-- ** 极意 拾荒达人 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaTreasureHuntStar"/>
+				<!-- ** 极意 炼铜 -->
+				<passive_effect name="PerkLevel" operation="base_add" value="1" tags="t3SuitPerkMarisaCopperSmelting"/>
+			</effect_group>
+			<effect_group>
+				<passive_effect name="PerkLevel" operation="base_add" value="5" tags="perkMarisaHealthMaxUp"/>
+				<passive_effect name="PerkLevel" operation="base_add" value="5" tags="perkMarisaStaminaMaxUp"/>
+			</effect_group>
 		</buff>
 
 	</append>

@@ -37,7 +37,7 @@ public class ArmorDescT4 {
         String armor = Files.readString(Paths.get("D:\\workspace-idea\\7daystodie\\iridescent\\src\\main\\java\\ume\\marisa\\iridescent\\items\\armor\\desc\\ArmorDesc.txt"));
         for (KV<String, Constants.Zombie> zombie : Constants.ZOMBIES) {
             String name = zombie.getK().replace("zombie", "");
-            if ("ResearchInstituteLeader".equals(name)) break;
+            if ("ResearchInstituteLeader".equals(name)) continue;
             ArmorInfo info = SKILL_INFO.get(name);
             String replace = armor
                     .replace("T1", "T4")
