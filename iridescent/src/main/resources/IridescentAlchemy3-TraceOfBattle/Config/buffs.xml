@@ -140,8 +140,10 @@
 
 
 
-	<!-- *** 玩家等级不再增加 血量、体力、饱食度、水分 -->
-	<remove xpath="/buffs/buff[@name='buffStatusCheck01']/effect_group/passive_effect[@name='HealthMax' or @name='StaminaMax' or @name='WaterMax' or @name='FoodMax']"/>
+	<!-- *** 玩家等级不再增加 血量、体力 -->
+<!--	<remove xpath="/buffs/buff[@name='buffStatusCheck01']/effect_group/passive_effect[@name='HealthMax' or @name='StaminaMax']"/>-->
+	<!-- *** 玩家等级不再增加 饱食度、水分 -->
+	<remove xpath="/buffs/buff[@name='buffStatusCheck01']/effect_group/passive_effect[@name='WaterMax' or @name='FoodMax']"/>
 	<!-- *** DEBUFF的血量上限降低 -->
 	<set xpath="/buffs/buff[@name='buffInjuryAbrasion' or @name='buffInjuryAbrasionTreated']/effect_group/passive_effect[@name='HealthMaxBlockage']/@value">10</set>
 	<set xpath="/buffs/buff[@name='buffLegSprained' or @name='buffLegBroken' or @name='buffLegSplinted' or @name='buffLegCast']/effect_group/passive_effect[@name='HealthMaxBlockage']">10</set>
@@ -247,7 +249,7 @@
 		<!-- ** 原子迷 -->
 		<buff name="buffDrugAtomJunkies" name_key="drugAtomJunkies" description_key="drugAtomJunkiesDesc" icon="ui_game_symbol_candy_atom_junkies">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="3602"/>
 			<effect_group>
 				<passive_effect name="ExplosionBlockDamage" operation="perc_add" value=".2" tags="perkDemolitionsExpert,perkArchery"/>
 				<passive_effect name="ExplosionEntityDamage" operation="perc_add" value=".2" tags="perkDemolitionsExpert,perkArchery"/>
@@ -256,7 +258,7 @@
         <!-- 隐蔽的猫 -->
 		<buff name="buffDrugCovertCats" name_key="drugCovertCats" description_key="drugCovertCatsDesc" icon="ui_game_symbol_candy_covert_cats">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="3602"/>
 			<!-- 潜伏3级 隐蔽的猫 -->
 			<effect_group>
 				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
@@ -277,7 +279,7 @@
         <!-- 寻宝眼药水 -->
 		<buff name="buffDrugEyeKandy" name_key="drugEyeKandy" description_key="drugEyeKandyDesc" icon="ui_game_symbol_candy_eye_candy">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="3602"/>
 			<effect_group>
 				<passive_effect name="LootStage" operation="base_add" value="25"/>
 				<passive_effect name="LootStage" operation="perc_add" value=".2"/>
@@ -286,7 +288,7 @@
         <!-- 黑客 -->
 		<buff name="buffDrugHackers" name_key="drugHackers" description_key="drugHackersDesc" icon="ui_game_symbol_candy_hackers">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="62"/>
 			<effect_group>
 				<requirement name="HoldingItemHasTags" tags="perkSalvageOperations"/>
 				<passive_effect name="HarvestCount" operation="perc_add" value="1" tags="salvageHarvest"/>
@@ -296,17 +298,21 @@
         <!-- 能量棒 -->
 		<buff name="buffDrugHealthBar" name_key="drugHealthBar" description_key="drugHealthBarDesc" icon="ui_game_symbol_candy_health_bar">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="3602"/>
 			<effect_group>
 				<!-- heal effect is rolled into $critHitNaturalHealingRate -->
 				<passive_effect name="BuffResistance" operation="base_add" value=".25" tags="buffFatiguedTrigger,buffArmSprainedCHTrigger,buffLegSprainedCHTrigger,buffLaceration,buffInfectionCatch,buffAbrasionCatch,buffInjuryStunned01CHTrigger,buffInjuryBleedingTwo,buffInjuryBleedingBarbedWire"/>
-				<passive_effect name="HealthMax" operation="base_add" value="20"/>
+			</effect_group>
+			<effect_group>
+                <requirement name="NotHasBuff" buff="buffStatusHungry03"/>
+                <requirement name="NotHasBuff" buff="buffStatusThirsty03"/>
+				<passive_effect name="HealthChangeOT" operation="base_add" value=".2"/>
 			</effect_group>
 		</buff>
         <!-- 越狱者 -->
 		<buff name="buffDrugJailBreakers" name_key="drugJailBreakers" description_key="drugJailBreakersDesc" icon="ui_game_symbol_candy_jail_breakers">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="302"/>
 			<effect_group>
 				<passive_effect name="LockPickBreakChance" operation="perc_subtract" value="2"/>
 			</effect_group>
@@ -314,7 +320,7 @@
         <!-- 学霸刺青 -->
 		<buff name="buffDrugNerdTats" name_key="drugNerdTats" description_key="drugNerdTatsDesc" icon="ui_game_symbol_candy_nerd_tats">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="3602"/>
 			<effect_group>
 				<passive_effect name="PerkLevel" operation="base_add" value="2" tags="perkMarisaIntensifyAoe"/>
 				<passive_effect name="PerkLevel" operation="base_add" value="2" tags="perkMarisaEffectAoe"/>
@@ -323,12 +329,12 @@
         <!-- 该死的坠落 -->
 		<buff name="buffDrugOhShitzDrops" name_key="drugOhShitzDrops" description_key="drugOhShitzDropsDesc" icon="ui_game_symbol_candy_oh_shitz">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="3602"/>
 		</buff>
         <!-- 岩石克星 -->
 		<buff name="buffDrugRockBusters" name_key="drugRockBusters" description_key="drugRockBustersDesc" icon="ui_game_symbol_candy_rock_busters">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="602"/>
 			<effect_group>
 				<requirement name="HoldingItemHasTags" tags="perkMiner69r"/>
 				<!-- 采伐加成适配 -->
@@ -339,7 +345,7 @@
         <!-- 头骨粉碎者 -->
 		<buff name="buffDrugSkullCrushers" name_key="drugSkullCrushers" description_key="drugSkullCrushersDesc" icon="ui_game_symbol_candy_skull_crushers">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="3602"/>
 			<effect_group>
 				<passive_effect name="EntityDamage" operation="perc_add" value=".2" tags="perkMiner69r,perkSalvageOperations,perkElectrocutioner,perkJavelinMaster,perkPummelPete,perkSkullCrusher,perkDeepCuts,perkBrawler"/>
 			</effect_group>
@@ -351,9 +357,8 @@
 		<!-- 烟蒂糖 -->
 		<buff name="buffDrugSugarButts" name_key="drugSugarButts" description_key="drugSugarButtsDesc" icon="ui_game_symbol_candy_sugar_butts">
 			<stack_type value="replace"/>
-			<duration value="300"/>
+			<duration value="302"/>
 			<effect_group>
-				<!-- 交易加成降低 -->
 				<passive_effect name="BarteringBuying" operation="base_add" value="0.05"/>
 				<passive_effect name="BarteringSelling" operation="base_add" value="0.05"/>
 			</effect_group>
@@ -6405,21 +6410,27 @@
 			<stack_type value="replace"/>
 			<duration value="3602"/>
             <effect_group>
-                <passive_effect name="HealthMax" operation="base_add" value="10"/>
+                <requirement name="NotHasBuff" buff="buffStatusHungry03"/>
+                <requirement name="NotHasBuff" buff="buffStatusThirsty03"/>
+				<passive_effect name="HealthChangeOT" operation="base_add" value=".1"/>
             </effect_group>
 		</buff>
 		<buff name="buffFoodCropMushroomsHealth2" name_key="buffFoodCropMushroomsHealth2Name" description_key="buffFoodCropMushroomsHealth2Desc" showonhud="true" icon="ui_game_symbol_tea" icon_color="0,191,255">
 			<stack_type value="replace"/>
 			<duration value="3602"/>
             <effect_group>
-                <passive_effect name="HealthMax" operation="base_add" value="20"/>
+                <requirement name="NotHasBuff" buff="buffStatusHungry03"/>
+                <requirement name="NotHasBuff" buff="buffStatusThirsty03"/>
+				<passive_effect name="HealthChangeOT" operation="base_add" value=".2"/>
             </effect_group>
 		</buff>
 		<buff name="buffFoodCropMushroomsHealth3" name_key="buffFoodCropMushroomsHealth3Name" description_key="buffFoodCropMushroomsHealth3Desc" showonhud="true" icon="ui_game_symbol_tea" icon_color="0,191,255">
 			<stack_type value="replace"/>
 			<duration value="3602"/>
             <effect_group>
-                <passive_effect name="HealthMax" operation="base_add" value="30"/>
+                <requirement name="NotHasBuff" buff="buffStatusHungry03"/>
+                <requirement name="NotHasBuff" buff="buffStatusThirsty03"/>
+				<passive_effect name="HealthChangeOT" operation="base_add" value=".3"/>
             </effect_group>
 		</buff>
 		<!-- 怪力菇 -->
@@ -6499,11 +6510,6 @@
 		<buff name="buffFoodCropMushroomsDefend1" name_key="buffFoodCropMushroomsDefend1Name" description_key="buffFoodCropMushroomsDefend1Desc" showonhud="true" icon="ui_game_symbol_tea" icon_color="0,191,255">
 			<stack_type value="replace"/>
 			<duration value="3602"/>
-            <effect_group>
-                <requirement name="NotHasBuff" buff="buffStatusHungry03"/>
-                <requirement name="NotHasBuff" buff="buffStatusThirsty03"/>
-                <passive_effect name="HealthChangeOT" operation="base_add"  value=".5"/>
-            </effect_group>
 			<effect_group>
 				<passive_effect name="StaminaChangeOT" operation="perc_add" value=".1"/>
 			</effect_group>
@@ -6511,11 +6517,6 @@
 		<buff name="buffFoodCropMushroomsDefend2" name_key="buffFoodCropMushroomsDefend2Name" description_key="buffFoodCropMushroomsDefend2Desc" showonhud="true" icon="ui_game_symbol_tea" icon_color="0,191,255">
 			<stack_type value="replace"/>
 			<duration value="3602"/>
-            <effect_group>
-                <requirement name="NotHasBuff" buff="buffStatusHungry03"/>
-                <requirement name="NotHasBuff" buff="buffStatusThirsty03"/>
-                <passive_effect name="HealthChangeOT" operation="base_add"  value="1"/>
-            </effect_group>
 			<effect_group>
 				<passive_effect name="StaminaChangeOT" operation="perc_add" value=".2"/>
 			</effect_group>
@@ -6523,11 +6524,6 @@
 		<buff name="buffFoodCropMushroomsDefend3" name_key="buffFoodCropMushroomsDefend3Name" description_key="buffFoodCropMushroomsDefend3Desc" showonhud="true" icon="ui_game_symbol_tea" icon_color="0,191,255">
 			<stack_type value="replace"/>
 			<duration value="3602"/>
-            <effect_group>
-                <requirement name="NotHasBuff" buff="buffStatusHungry03"/>
-                <requirement name="NotHasBuff" buff="buffStatusThirsty03"/>
-                <passive_effect name="HealthChangeOT" operation="base_add"  value="1.5"/>
-            </effect_group>
 			<effect_group>
 				<passive_effect name="StaminaChangeOT" operation="perc_add" value=".3"/>
 			</effect_group>
@@ -6905,6 +6901,16 @@
 				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffMarisasHealthChangeOT" operation="set" value="0"/>
 				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffMarisasFeastStaminaChangeOT" operation="set" value="0"/>
 				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffMarisasFeastBlockDamage" operation="set" value="0"/>
+			</effect_group>
+		</buff>
+		<!-- 魔理沙的美味饭 -->
+		<buff name="buffMarisasFeastMix" name_key="buffMarisasFeastMixName" description_key="buffMarisasFeastMixDesc" showonhud="true" icon="ui_game_symbol_cookware" icon_color="255,165,0">
+			<stack_type value="replace"/>
+			<duration value="3602"/>
+			<effect_group>
+				<passive_effect name="HealthMax" operation="base_add" value="100"/>
+				<passive_effect name="StaminaMax" operation="base_add" value="100"/>
+                <triggered_effect trigger="onSelfBuffStart" action="ModifyStats" stat="Health" target="self" operation="add" value="100" delay="0.5"/>
 			</effect_group>
 		</buff>
 		<!-- 魔理沙的击晕术 -->

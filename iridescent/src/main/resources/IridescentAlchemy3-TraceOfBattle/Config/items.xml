@@ -1163,7 +1163,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffFoodCropMushroomsHealthBefore"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyStats" stat="Health" target="self" operation="add" value="20" delay="0.5"/>
                 <display_value name="dCountBuffLayers" value="3"/>
-                <display_value name="dMaxHealthBonus" value="10"/>
+                <display_value name="dHealthChangeOT" value=".1"/>
                 <display_value name="dInstantHealthSpeak" value="20"/>
                 <display_value name="dDuration" value="3600"/>
             </effect_group>
@@ -1230,7 +1230,6 @@
             <effect_group tiered="false" name="food medical effect">
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffFoodCropMushroomsDefendBefore"/>
                 <display_value name="dCountBuffLayers" value="3"/>
-                <display_value name="dHealthChangeOT" value=".5"/>
                 <display_value name="dStaminaChangeOT" value=".1"/>
                 <display_value name="dDuration" value="3600"/>
             </effect_group>
@@ -20539,11 +20538,11 @@
         <!-- 能量棒 -->
         <item name="drugHealthBar">
             <property name="Extends" value="drugAtomJunkies"/>
-            <property name="DisplayType" value="drugHealthBar"/>
+            <property name="DisplayType" value="ui_drugHealthBar"/>
             <property name="SoundPickup" value="drug_healthbar_grab"/>
             <property name="SoundPlace" value="drug_healthbar_place"/>
             <effect_group tiered="false" name="Candy Tier 1">
-                <display_value name="dMaxHealthBonus" value="20"/>
+                <display_value name="dHealthChangeOT" value=".2"/>
                 <display_value name="dBuffResistance" value=".25"/>
                 <display_value name="dNaturalCritHealing" value="2"/>
                 <display_value name="dDuration" value="3600"/>
@@ -25935,6 +25934,7 @@
     </append>
     <append xpath="/items/item[starts-with(@name,'foodMarisasFeast')]">
         <effect_group tiered="false" name="MarisasFeastEffectRemove">
+            <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffMarisasFeastMix"/>
             <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffMarisasFeastEffect1"/>
             <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffMarisasFeastEffect2"/>
             <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffMarisasFeastEffect3"/>
@@ -26084,8 +26084,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect1" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26097,7 +26097,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect1"/>
             </effect_group>
         </item>
@@ -26123,8 +26123,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect2" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26136,7 +26136,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect2"/>
             </effect_group>
         </item>
@@ -26162,8 +26162,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect3" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26175,7 +26175,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect3"/>
             </effect_group>
         </item>
@@ -26201,8 +26201,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect4" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26214,7 +26214,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect4"/>
             </effect_group>
         </item>
@@ -26240,8 +26240,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect5" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26253,7 +26253,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect5"/>
             </effect_group>
         </item>
@@ -26279,8 +26279,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect6" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26292,7 +26292,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect6"/>
             </effect_group>
         </item>
@@ -26318,8 +26318,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect7" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26331,7 +26331,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect7"/>
             </effect_group>
         </item>
@@ -26357,8 +26357,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect8" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26370,7 +26370,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect8"/>
             </effect_group>
         </item>
@@ -26396,8 +26396,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect9" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26409,7 +26409,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect9"/>
             </effect_group>
         </item>
@@ -26435,8 +26435,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect10" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26448,7 +26448,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect10"/>
             </effect_group>
         </item>
@@ -26474,8 +26474,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect11" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26487,7 +26487,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect11"/>
             </effect_group>
         </item>
@@ -26513,8 +26513,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect12" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26526,7 +26526,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect12"/>
             </effect_group>
         </item>
@@ -26552,8 +26552,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect13" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26565,7 +26565,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect13"/>
             </effect_group>
         </item>
@@ -26591,8 +26591,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect14" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26604,7 +26604,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect14"/>
             </effect_group>
         </item>
@@ -26630,8 +26630,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect15" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26643,7 +26643,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect15"/>
             </effect_group>
         </item>
@@ -26669,8 +26669,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect16" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26682,7 +26682,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect16"/>
             </effect_group>
         </item>
@@ -26708,8 +26708,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect17" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26721,7 +26721,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect17"/>
             </effect_group>
         </item>
@@ -26747,8 +26747,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect18" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26760,7 +26760,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect18"/>
             </effect_group>
         </item>
@@ -26786,8 +26786,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect19" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26799,7 +26799,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect19"/>
             </effect_group>
         </item>
@@ -26825,8 +26825,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect20" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26838,7 +26838,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect20"/>
             </effect_group>
         </item>
@@ -26864,8 +26864,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect21" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26877,7 +26877,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect21"/>
             </effect_group>
         </item>
@@ -26903,8 +26903,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect22" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26916,7 +26916,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect22"/>
             </effect_group>
         </item>
@@ -26942,8 +26942,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect23" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26955,7 +26955,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect23"/>
             </effect_group>
         </item>
@@ -26981,8 +26981,8 @@
             </property>
 
             <effect_group tiered="false" name="MarisasFeast">
-                <display_value name="dHealthMax" value="50"/>
-                <display_value name="dStaminaMax" value="50"/>
+                <display_value name="dHealthMax" value="100"/>
+                <display_value name="dStaminaMax" value="100"/>
                 <display_value name="dDuration" value="3600"/>
                 <display_value name="dBuffMarisasFeastEffect24" value="1800"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="set" value="0"/>
@@ -26994,7 +26994,7 @@
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastEntityDamage" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastGeneralDamageResist" operation="add" value="0"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar=".buffMarisasFeastMobility" operation="add" value="0"/>
-                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeast"/>
+                <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastMix"/>
                 <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="buffMarisasFeastEffect24"/>
             </effect_group>
         </item>
@@ -27002,6 +27002,7 @@
     </append>
     <insertAfter xpath="/items/item[starts-with(@name,'foodMarisasFeastfoodMix')]/property[@class='Action0']">
         <effect_group tiered="false" name="MarisasFeastEffectRemove">
+            <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffMarisasFeast"/>
             <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffMarisasFeastEffect1"/>
             <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffMarisasFeastEffect2"/>
             <triggered_effect trigger="onSelfPrimaryActionEnd" action="RemoveBuff" buff="buffMarisasFeastEffect3"/>
