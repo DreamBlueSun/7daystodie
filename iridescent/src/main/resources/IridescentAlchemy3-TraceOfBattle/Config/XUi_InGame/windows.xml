@@ -121,11 +121,6 @@
          <!-- BUFF -->
          <rect name="configBuffLeft" pos="0,240" width="460">
             <rect name="content" depth="0" pos="0,0">
-               <rect height="24">
-                  <panel pos="0,0" height="24" disableautobackground="true">
-                     <pager name="pager" pos="4,-6" height="22" width="60" contents_parent="content"/>
-                  </panel>
-               </rect>
                <grid depth="10" name="buffs" rows="20" cols="1" pos="3,22" cell_width="400" cell_height="-26" repeat_content="true" controller="ActiveBuffList">
                   <panel height="26" controller="ActiveBuffEntry" width="400" disableautobackground="true">
                      <sprite depth="0" name="background" color="[transparent]"/>
@@ -175,86 +170,86 @@
 
    <!-- 武器技能层数（追加到windowCompass，借用CompassWindow的{time}绑定持续刷新，pos可微调） -->
    <append xpath="/windows/window[@name='windowCompass']/sprite[@globalopacitymod='1.8']">
-      <rect name="weaponSkillBars" pos="224,-520" width="200" pivot="center" visible="true">
+      <rect name="weaponSkillBars" pos="224,-520" width="200" pivot="center">
          <!-- 烽火连天（M60，上限30） -->
-         <rect name="skillFire" pos="0,0" width="200" height="26" visible="{% cvar('.buffGunM60SRangedBurstShotCountHas') > 0 or time == '' }">
+         <rect name="skillFire" pos="0,0" width="200" height="26" visible="{% cvar('.buffGunM60SRangedBurstShotCountHas') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.buffGunM60SRangedBurstShotCount') / 30 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.buffGunM60SRangedBurstShotCount') / 30 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_twitch_infinite_ammo" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '烽火连天: ' + ftos(cvar('.buffGunM60SRangedBurstShotCount'), '0') + '/30' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '烽火连天: ' + ftos(cvar('.buffGunM60SRangedBurstShotCount'), '0') + '/30' }"/>
          </rect>
          <!-- 寒气（狩猎小刀，上限30） -->
-         <rect name="skillCold" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeHuntingKnifeAtkHas') > 0 or time == '' }">
+         <rect name="skillCold" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeHuntingKnifeAtkHas') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.MeleeHuntingKnifeAtk') / 30 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.MeleeHuntingKnifeAtk') / 30 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_deep_cuts" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '寒气: ' + ftos(cvar('.MeleeHuntingKnifeAtk'), '0') + '/30' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '寒气: ' + ftos(cvar('.MeleeHuntingKnifeAtk'), '0') + '/30' }"/>
          </rect>
          <!-- 棍势（棒球棍，上限4） -->
-         <rect name="skillClub" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeClubAttackedOtherSecondaryHas') > 0 or time == '' }">
+         <rect name="skillClub" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeClubAttackedOtherSecondaryHas') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.MeleeClubAttackedOtherSecondary') / 4 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.MeleeClubAttackedOtherSecondary') / 4 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_club" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '棍势: ' + ftos(cvar('.MeleeClubAttackedOtherSecondary'), '0') + '/4' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '棍势: ' + ftos(cvar('.MeleeClubAttackedOtherSecondary'), '0') + '/4' }"/>
          </rect>
          <!-- 枪影（长矛，上限3） -->
-         <rect name="skillSpear" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeSpearAttackedHas') > 0 or time == '' }">
+         <rect name="skillSpear" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeSpearAttackedHas') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.MeleeSpearAttackedSecondaryCount') / 3 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.MeleeSpearAttackedSecondaryCount') / 3 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_spear" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '枪影: ' + ftos(cvar('.MeleeSpearAttackedSecondaryCount'), '0') + '/3' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '枪影: ' + ftos(cvar('.MeleeSpearAttackedSecondaryCount'), '0') + '/3' }"/>
          </rect>
          <!-- 恐惧（斧头，上限3） -->
-         <rect name="skillAxe" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeAxeAttackedHas') > 0 or time == '' }">
+         <rect name="skillAxe" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeAxeAttackedHas') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.MeleeAxeAttackedSecondaryCount') / 3 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.MeleeAxeAttackedSecondaryCount') / 3 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_twitch_big_head" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '恐惧: ' + ftos(cvar('.MeleeAxeAttackedSecondaryCount'), '0') + '/3' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '恐惧: ' + ftos(cvar('.MeleeAxeAttackedSecondaryCount'), '0') + '/3' }"/>
          </rect>
          <!-- 欧拉欧拉（拳套，上限100） -->
-         <rect name="skillBrawler" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeAttacksPerMinutePerkBrawlerHas') > 0 or time == '' }">
+         <rect name="skillBrawler" pos="0,0" width="200" height="26" visible="{% cvar('.buffMeleeAttacksPerMinutePerkBrawlerHas') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.CountMeleeAttacksPerMinutePerkBrawler') / 100 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="0,191,255,255" width="200" type="filled" fill="{% cvar('.CountMeleeAttacksPerMinutePerkBrawler') / 100 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_boxer" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '欧拉欧拉: ' + ftos(cvar('.CountMeleeAttacksPerMinutePerkBrawler'), '0') + '/100' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '欧拉欧拉: ' + ftos(cvar('.CountMeleeAttacksPerMinutePerkBrawler'), '0') + '/100' }"/>
          </rect>
          <!-- 战意（近战通用，上限100，有战意爆发时不显示） -->
-         <rect name="skillWar" pos="0,-26" width="200" height="26" visible="{% cvar('.buffEntityDamageThreeCountMarisaMeleeAtkHas') > 0 and cvar('.buffEntityDamageThreeUpMarisaMeleeAtk1Has') == 0 and cvar('.buffEntityDamageThreeUpMarisaMeleeAtk2Has') == 0 and cvar('.buffEntityDamageThreeUpMarisaMeleeAtk3Has') == 0 or time == '' }">
+         <rect name="skillWar" pos="0,-26" width="200" height="26" visible="{% cvar('.buffEntityDamageThreeCountMarisaMeleeAtkHas') > 0 and cvar('.buffEntityDamageThreeUpMarisaMeleeAtk1Has') == 0 and cvar('.buffEntityDamageThreeUpMarisaMeleeAtk2Has') == 0 and cvar('.buffEntityDamageThreeUpMarisaMeleeAtk3Has') == 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="255,255,255,255" width="200" type="filled" fill="{% cvar('.MeleeAttackedOtherMarisaMeleeAtk') / 100 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="255,255,255,255" width="200" type="filled" fill="{% cvar('.MeleeAttackedOtherMarisaMeleeAtk') / 100 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_bull" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '战意: ' + ftos(cvar('.MeleeAttackedOtherMarisaMeleeAtk'), '0') + '/100' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '战意: ' + ftos(cvar('.MeleeAttackedOtherMarisaMeleeAtk'), '0') + '/100' }"/>
          </rect>
          <!-- 战意爆发1（白色，fill按战意层数/100，与战意同位置） -->
-         <rect name="skillWarBurst1" pos="0,-26" width="200" height="26" visible="{% cvar('.buffEntityDamageThreeUpMarisaMeleeAtk1Has') > 0 or time == '' }">
+         <rect name="skillWarBurst1" pos="0,-26" width="200" height="26" visible="{% cvar('.buffEntityDamageThreeUpMarisaMeleeAtk1Has') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="255,255,255,255" width="200" type="filled" fill="{% cvar('.MeleeAttackedOtherMarisaMeleeAtk') / 100 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="255,255,255,255" width="200" type="filled" fill="{% cvar('.MeleeAttackedOtherMarisaMeleeAtk') / 100 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_bull" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '战意爆发: ' + ftos(cvar('.MeleeAttackedOtherMarisaMeleeAtk'), '0') + '/100' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '战意爆发: ' + ftos(cvar('.MeleeAttackedOtherMarisaMeleeAtk'), '0') + '/100' }"/>
          </rect>
          <!-- 战意爆发2（黄色，fill按战意层数/100，与战意同位置） -->
-         <rect name="skillWarBurst2" pos="0,-26" width="200" height="26" visible="{% cvar('.buffEntityDamageThreeUpMarisaMeleeAtk2Has') > 0 or time == '' }">
+         <rect name="skillWarBurst2" pos="0,-26" width="200" height="26" visible="{% cvar('.buffEntityDamageThreeUpMarisaMeleeAtk2Has') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="255,245,125,255" width="200" type="filled" fill="{% cvar('.MeleeAttackedOtherMarisaMeleeAtk') / 100 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="255,245,125,255" width="200" type="filled" fill="{% cvar('.MeleeAttackedOtherMarisaMeleeAtk') / 100 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_bull" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '战意爆发: ' + ftos(cvar('.MeleeAttackedOtherMarisaMeleeAtk'), '0') + '/100' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '战意爆发: ' + ftos(cvar('.MeleeAttackedOtherMarisaMeleeAtk'), '0') + '/100' }"/>
          </rect>
          <!-- 战意爆发3（红色，fill按战意层数/100，与战意同位置） -->
-         <rect name="skillWarBurst3" pos="0,-26" width="200" height="26" visible="{% cvar('.buffEntityDamageThreeUpMarisaMeleeAtk3Has') > 0 or time == '' }">
+         <rect name="skillWarBurst3" pos="0,-26" width="200" height="26" visible="{% cvar('.buffEntityDamageThreeUpMarisaMeleeAtk3Has') > 0 }">
             <sprite depth="1" name="border" sprite="right_click_9_slice" color="0,0,0,0" type="sliced" globalopacity="false"/>
             <sprite depth="2" name="background" sprite="right_click_9_slice" color="255,255,255,150" type="sliced" globalopacity="false"/>
-            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="255,35,35,255" width="200" type="filled" fill="{% cvar('.MeleeAttackedOtherMarisaMeleeAtk') / 100 + (time != '' ? 0 : 0) }" globalopacity="false"/>
+            <filledsprite depth="3" name="bar" sprite="right_click_9_slice" color="255,35,35,255" width="200" type="filled" fill="{% cvar('.MeleeAttackedOtherMarisaMeleeAtk') / 100 }" globalopacity="false"/>
             <sprite depth="5" name="icon" sprite="ui_game_symbol_bull" size="20,20" pos="3,-3" foregroundlayer="true"/>
-            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '战意爆发: ' + ftos(cvar('.MeleeAttackedOtherMarisaMeleeAtk'), '0') + '/100' + (time != '' ? '' : '') }"/>
+            <label depth="6" pos="26,-3" font_size="18" color="[white]" text="{% '战意爆发: ' + ftos(cvar('.MeleeAttackedOtherMarisaMeleeAtk'), '0') + '/100' }"/>
          </rect>
       </rect>
    </append>
