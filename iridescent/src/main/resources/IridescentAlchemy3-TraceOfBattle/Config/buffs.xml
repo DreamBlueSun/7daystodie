@@ -5624,7 +5624,7 @@
 		</buff>
 
 		<!-- M60 烽火连天 -->
-		<buff name="buffGunM60SRangedBurstShotCount" name_key="buffGunM60SRangedBurstShotCountName" description_key="buffGunM60SRangedBurstShotCountDesc" showonhud="true" icon="ui_game_symbol_twitch_infinite_ammo" icon_color="0,191,255">
+		<buff name="buffGunM60SRangedBurstShotCount" name_key="buffGunM60SRangedBurstShotCountName" description_key="buffGunM60SRangedBurstShotCountDesc" showonhud="true" icon="ui_game_symbol_twitch_infinite_ammo" icon_color="0,191,255" hidden="true">
 			<stack_type value="ignore"/>
 			<display_value value=".buffGunM60SRangedBurstShotCount"/>
 			<display_value_key value="{0}"/>
@@ -5636,6 +5636,10 @@
 				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffGunM60SRangedBurstShotCount" operation="set" value="0"/>
 				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffGunM60SRangedBurstShotCountEntityDamage" operation="set" value="0"/>
 				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffGunM60SRangedBurstShotCountRoundsPerMinute" operation="set" value="0"/>
+			</effect_group>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffGunM60SRangedBurstShotCountHas" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffGunM60SRangedBurstShotCountHas" operation="set" value="0"/>
 			</effect_group>
 		</buff>
 
@@ -5649,7 +5653,7 @@
 		</buff>
 
 		<!-- 寒气 -->
-		<buff name="buffMeleeHuntingKnifeAtk" name_key="buffMeleeHuntingKnifeAtkName" description_key="buffMeleeHuntingKnifeAtkDesc" showonhud="true" icon="ui_game_symbol_deep_cuts" icon_color="0,191,255">
+		<buff name="buffMeleeHuntingKnifeAtk" name_key="buffMeleeHuntingKnifeAtkName" description_key="buffMeleeHuntingKnifeAtkDesc" showonhud="true" icon="ui_game_symbol_deep_cuts" icon_color="0,191,255" hidden="true">
 			<stack_type value="ignore"/>
 			<update_rate value=".1"/>
 			<display_value value=".MeleeHuntingKnifeAtk"/>
@@ -5665,13 +5669,21 @@
 			<effect_group>
                 <passive_effect name="EntityDamage" operation="base_add" value="@$IridescentModClothingColdnessAccumulatesAmount" tags="perkDeepCuts"/>
 			</effect_group>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffMeleeHuntingKnifeAtkHas" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffMeleeHuntingKnifeAtkHas" operation="set" value="0"/>
+			</effect_group>
 		</buff>
 
 		<!-- 棍势 -->
-		<buff name="buffMeleeClubAttackedOtherSecondary" name_key="buffMeleeClubAttackedOtherSecondaryName" description_key="buffMeleeClubAttackedOtherSecondaryDesc" showonhud="true" icon="ui_game_symbol_club" icon_color="0,191,255">
+		<buff name="buffMeleeClubAttackedOtherSecondary" name_key="buffMeleeClubAttackedOtherSecondaryName" description_key="buffMeleeClubAttackedOtherSecondaryDesc" showonhud="true" icon="ui_game_symbol_club" icon_color="0,191,255" hidden="true">
 			<stack_type value="ignore"/>
 			<display_value value=".MeleeClubAttackedOtherSecondary"/>
 			<display_value_key value="{0}"/>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffMeleeClubAttackedOtherSecondaryHas" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffMeleeClubAttackedOtherSecondaryHas" operation="set" value="0"/>
+			</effect_group>
 		</buff>
 		<!-- 棍反 -->
 		<buff name="buffMeleeClubAttackedOtherPowerFire" name_key="buffMeleeClubAttackedOtherPowerFireName" description_key="buffMeleeClubAttackedOtherPowerFireDesc" showonhud="true" icon="ui_game_symbol_melee" icon_color="0,191,255">
@@ -5687,10 +5699,14 @@
 		</buff>
 
 		<!-- 枪影 -->
-		<buff name="buffMeleeSpearAttacked" name_key="buffMeleeSpearAttackedName" description_key="buffMeleeSpearAttackedDesc" showonhud="true" icon="ui_game_symbol_spear" icon_color="0,191,255">
+		<buff name="buffMeleeSpearAttacked" name_key="buffMeleeSpearAttackedName" description_key="buffMeleeSpearAttackedDesc" showonhud="true" icon="ui_game_symbol_spear" icon_color="0,191,255" hidden="true">
 			<stack_type value="ignore"/>
 			<display_value value=".MeleeSpearAttackedSecondaryCount"/>
 			<display_value_key value="{0}"/>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffMeleeSpearAttackedHas" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffMeleeSpearAttackedHas" operation="set" value="0"/>
+			</effect_group>
 		</buff>
 		<!-- 缭乱 -->
 		<buff name="buffMeleeSpearAttackedDEBuff" hidden="true">
@@ -5708,10 +5724,14 @@
 		</buff>
 
 		<!-- 恐惧 -->
-		<buff name="buffMeleeAxeAttacked" name_key="buffMeleeAxeAttackedName" description_key="buffMeleeAxeAttackedDesc" showonhud="true" icon="ui_game_symbol_twitch_big_head" icon_color="0,191,255">
+		<buff name="buffMeleeAxeAttacked" name_key="buffMeleeAxeAttackedName" description_key="buffMeleeAxeAttackedDesc" showonhud="true" icon="ui_game_symbol_twitch_big_head" icon_color="0,191,255" hidden="true">
 			<stack_type value="ignore"/>
 			<display_value value=".MeleeAxeAttackedSecondaryCount"/>
 			<display_value_key value="{0}"/>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffMeleeAxeAttackedHas" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffMeleeAxeAttackedHas" operation="set" value="0"/>
+			</effect_group>
 		</buff>
 		<!-- 碾碎 -->
 		<buff name="buffMeleeAxeAttackedDEBuff" hidden="true">
@@ -5727,7 +5747,7 @@
 		</buff>
 
 		<!-- 拳套 欧拉欧拉·木大木大 -->
-		<buff name="buffMeleeAttacksPerMinutePerkBrawler" name_key="buffMeleeAttacksPerMinutePerkBrawlerName" description_key="buffMeleeAttacksPerMinutePerkBrawlerDesc" showonhud="true" icon="ui_game_symbol_boxer" icon_color="0,191,255">
+		<buff name="buffMeleeAttacksPerMinutePerkBrawler" name_key="buffMeleeAttacksPerMinutePerkBrawlerName" description_key="buffMeleeAttacksPerMinutePerkBrawlerDesc" showonhud="true" icon="ui_game_symbol_boxer" icon_color="0,191,255" hidden="true">
 			<stack_type value="replace"/>
 			<duration value="3"/>
 			<effect_group>
@@ -5740,6 +5760,10 @@
 				<passive_effect name="BlockRange" operation="base_add" value="@.CountMeleeAttacksRangePerkBrawler" tags="perkBrawler"/>
 
 				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".CountMeleeAttacksRangePerkBrawler" operation="set" value="0"/>
+			</effect_group>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffMeleeAttacksPerMinutePerkBrawlerHas" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffMeleeAttacksPerMinutePerkBrawlerHas" operation="set" value="0"/>
 			</effect_group>
 		</buff>
 
@@ -5767,7 +5791,7 @@
 		</buff>
 
 		<!-- 战意 -->
-		<buff name="buffEntityDamageThreeCountMarisaMeleeAtk" name_key="buffEntityDamageThreeCountMarisaMeleeAtkName" description_key="buffEntityDamageThreeCountMarisaMeleeAtkDesc" showonhud="true" icon="ui_game_symbol_bull" icon_color="0,191,255">
+		<buff name="buffEntityDamageThreeCountMarisaMeleeAtk" name_key="buffEntityDamageThreeCountMarisaMeleeAtkName" description_key="buffEntityDamageThreeCountMarisaMeleeAtkDesc" showonhud="true" icon="ui_game_symbol_bull" icon_color="0,191,255" hidden="true">
 			<stack_type value="ignore"/>
 			<update_rate value="1"/>
 			<display_value value=".MeleeAttackedOtherMarisaMeleeAtk"/>
@@ -5780,6 +5804,10 @@
 				<requirement name="NotHasBuff" buff="buffEntityDamageThreeCountUpTo100"/>
 				<requirement name="CVarCompare" cvar=".MeleeAttackedOtherMarisaMeleeAtk" operation="GT" value="0"/>
 				<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar=".MeleeAttackedOtherMarisaMeleeAtk" operation="subtract" value="1"/>
+			</effect_group>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffEntityDamageThreeCountMarisaMeleeAtkHas" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffEntityDamageThreeCountMarisaMeleeAtkHas" operation="set" value="0"/>
 			</effect_group>
 		</buff>
 		<!-- 战意 暂存 -->
@@ -5796,7 +5824,7 @@
 			</effect_group>
 		</buff>
 		<!-- 战意爆发 -->
-		<buff name="buffEntityDamageThreeUpMarisaMeleeAtk1" name_key="buffEntityDamageThreeUpMarisaMeleeAtk1Name" description_key="buffEntityDamageThreeUpMarisaMeleeAtk1Desc" showonhud="true" icon="ui_game_symbol_bull" icon_color="255,255,255">
+		<buff name="buffEntityDamageThreeUpMarisaMeleeAtk1" name_key="buffEntityDamageThreeUpMarisaMeleeAtk1Name" description_key="buffEntityDamageThreeUpMarisaMeleeAtk1Desc" showonhud="true" icon="ui_game_symbol_bull" icon_color="255,255,255" hidden="true">
 			<stack_type value="replace"/>
 			<duration value="90"/>
 			<effect_group>
@@ -5825,8 +5853,12 @@
 					<requirement name="ProgressionLevel" progression_name="perkMarisaAttributeLiberation" operation="EQ" value="3"/>
 				</passive_effect>
 			</effect_group>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffEntityDamageThreeUpMarisaMeleeAtk1Has" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffEntityDamageThreeUpMarisaMeleeAtk1Has" operation="set" value="0"/>
+			</effect_group>
 		</buff>
-		<buff name="buffEntityDamageThreeUpMarisaMeleeAtk2" name_key="buffEntityDamageThreeUpMarisaMeleeAtk2Name" description_key="buffEntityDamageThreeUpMarisaMeleeAtk2Desc" showonhud="true" icon="ui_game_symbol_bull" icon_color="255,245,125">
+		<buff name="buffEntityDamageThreeUpMarisaMeleeAtk2" name_key="buffEntityDamageThreeUpMarisaMeleeAtk2Name" description_key="buffEntityDamageThreeUpMarisaMeleeAtk2Desc" showonhud="true" icon="ui_game_symbol_bull" icon_color="255,245,125" hidden="true">
 			<stack_type value="replace"/>
 			<duration value="60"/>
 			<effect_group>
@@ -5880,8 +5912,12 @@
 				<requirement name="NotHasBuff" buff="buffEntityDamageThreeUpMarisaMeleeAtk3"/>
 				<triggered_effect trigger="onSelfBuffRemove" action="AddBuff" buff="buffEntityDamageThreeUpMarisaMeleeAtk1"/>
 			</effect_group>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffEntityDamageThreeUpMarisaMeleeAtk2Has" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffEntityDamageThreeUpMarisaMeleeAtk2Has" operation="set" value="0"/>
+			</effect_group>
 		</buff>
-		<buff name="buffEntityDamageThreeUpMarisaMeleeAtk3" name_key="buffEntityDamageThreeUpMarisaMeleeAtk3Name" description_key="buffEntityDamageThreeUpMarisaMeleeAtk3Desc" showonhud="true" icon="ui_game_symbol_bull" icon_color="255,35,35">
+		<buff name="buffEntityDamageThreeUpMarisaMeleeAtk3" name_key="buffEntityDamageThreeUpMarisaMeleeAtk3Name" description_key="buffEntityDamageThreeUpMarisaMeleeAtk3Desc" showonhud="true" icon="ui_game_symbol_bull" icon_color="255,35,35" hidden="true">
 			<stack_type value="replace"/>
 			<duration value="30"/>
 			<effect_group>
@@ -5932,6 +5968,10 @@
 				<requirement name="CVarCompare" cvar=".CanBuffEntityDamageThreeCountMarisaMeleeAtk" operation="EQ" value="0"/>
 				<requirement name="CVarCompare" cvar=".CanBuffEntityDamageThreeCountPerkBrawler" operation="EQ" value="0"/>
 				<triggered_effect trigger="onSelfBuffRemove" action="AddBuff" buff="buffEntityDamageThreeUpMarisaMeleeAtk2"/>
+			</effect_group>
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".buffEntityDamageThreeUpMarisaMeleeAtk3Has" operation="set" value="1"/>
+				<triggered_effect trigger="onSelfBuffRemove" action="ModifyCVar" cvar=".buffEntityDamageThreeUpMarisaMeleeAtk3Has" operation="set" value="0"/>
 			</effect_group>
 		</buff>
 		<buff name="buffEntityDamageThreeUpMarisaMeleeAtk3StartFrom2" hidden="true">
