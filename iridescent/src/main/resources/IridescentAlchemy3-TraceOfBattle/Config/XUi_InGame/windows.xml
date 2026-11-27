@@ -184,10 +184,9 @@
       </window>
    </append>
 
-   <!-- 腰带 -->
-   <set xpath="/windows/window[@name='windowToolbelt']/@pos">-388,86</set>
-   <remove xpath="/windows/window[@name='windowToolbelt']/rect/sprite[@height='10']"/>
-<!--   <remove xpath="/windows/window[@name='windowToolbelt']/rect/rect[@controller='HUDStatBar']"/>-->
+   <!-- 腰带：本体还原官方3.4，仅保留数字标签与经验条 -->
+   <!-- 移除官方XP条（3.4实为三个裸sprite而非HUDStatBar rect，历史遗留的HUDStatBar xpath打不中；模组自定义经验条已替代其功能） -->
+   <remove xpath="/windows/window[@name='windowToolbelt']/rect/sprite[@pos='0,8']"/>
    <append xpath="/windows/window[@name='windowToolbelt']/rect/rect[@controller='Toolbelt']">
       <grid depth="9" rows="1" cols="10" pos="24,0" cell_width="75" cell_height="75" repeat_content="false">
          <label style="TBSlots" font_size="22" text="1"/>
@@ -221,17 +220,17 @@
 
    <!-- *** 角色状态 -->
    <insertAfter xpath="/windows/window[@name='CharacterFrameWindow']/rect/rect[@name='previewFrameSDCS']">
-      <rect visible="{# selected_tab == 'armor' or selected_tab == 'clothing' or selected_tab == 'gear' }" pos="0,-123" width="323" height="30">
-         <sprite depth="3" sprite="menu_empty3px" pos="-1,1" width="327" height="34" color="[black]" type="sliced" fillcenter="false"/>
+      <rect visible="{# selected_tab == 'armor' or selected_tab == 'clothing' or selected_tab == 'biomegear' }" pos="0,-127" width="336" height="30">
+         <sprite depth="3" sprite="menu_empty3px" pos="-1,1" width="340" height="34" color="[black]" type="sliced" fillcenter="false"/>
          <sprite depth="1" sprite="menu_empty3px" color="[darkGrey]" type="sliced" globalopacity="true"/>
-         <label depth="3" pos="5,-5" text="会心率:" width="321" height="26" justify="left" parse_actions="true"/>
-         <label depth="3" pos="-2,-5" text="{cvar(.MarisaCriticalChanceAways:0)}%" width="321" height="26" justify="right" parse_actions="true"/>
+         <label depth="3" pos="5,-5" text="会心率:" width="334" height="26" justify="left" parse_actions="true"/>
+         <label depth="3" pos="-2,-5" text="{cvar(.MarisaCriticalChanceAways:0)}%" width="334" height="26" justify="right" parse_actions="true"/>
       </rect>
-      <rect visible="{# selected_tab == 'armor' or selected_tab == 'clothing' or selected_tab == 'gear' }" pos="0,-153" width="323" height="30">
-         <sprite depth="3" sprite="menu_empty3px" pos="-1,1" width="327" height="34" color="[black]" type="sliced" fillcenter="false"/>
+      <rect visible="{# selected_tab == 'armor' or selected_tab == 'clothing' or selected_tab == 'biomegear' }" pos="0,-157" width="336" height="30">
+         <sprite depth="3" sprite="menu_empty3px" pos="-1,1" width="340" height="34" color="[black]" type="sliced" fillcenter="false"/>
          <sprite depth="1" sprite="menu_empty3px" color="[darkGrey]" type="sliced" globalopacity="true"/>
-         <label depth="3" pos="5,-5" text="会心伤害倍率:" width="321" height="26" justify="left" parse_actions="true"/>
-         <label depth="3" pos="-2,-5" text="{cvar(.MarisaCriticalMultiplierShow:0)}%" width="321" height="26" justify="right" parse_actions="true"/>
+         <label depth="3" pos="5,-5" text="会心伤害倍率:" width="334" height="26" justify="left" parse_actions="true"/>
+         <label depth="3" pos="-2,-5" text="{cvar(.MarisaCriticalMultiplierShow:0)}%" width="334" height="26" justify="right" parse_actions="true"/>
       </rect>
    </insertAfter>
 <!--   <insertAfter xpath="/windows/window[@name='CharacterFrameWindow']/rect/rect/rect[@controller='TabSelectorTab']/grid/player_stats_entry[@textcontent='{playerlootstagetitle}']">-->
@@ -242,58 +241,6 @@
 
 
 
-   <!-- *** 背包120格 需要缩放UI -->
-   <set xpath="/windows/window[@name='windowCraftingQueue']/rect[@controller='CraftingQueue']/grid[@name='queue']/@rows">3</set>
-   <set xpath="/windows/window[@name='windowCraftingQueue']/rect[@controller='CraftingQueue']/grid[@name='queue']/@cols">5</set>
-   <set xpath="/windows/window[@name='windowCraftingQueue']/rect[@controller='CraftingQueue']/grid[@name='queue']/@pos">-85,0</set>
-   <set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/grid[@name='queue']/@rows">12</set>
-   <set xpath="/windows/window[@name='windowLooting']/rect[@name='content']/grid[@name='queue']/@cols">13</set>
-   <set xpath="/windows/window[@name='emptyInfoPanel']/@width">1007</set>
-   <set xpath="/windows/window[@name='emptyInfoPanel']/rect[@name='contentCraftingInfo']/sprite[@name='backgroundMain']/@width">1007</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/@width">1007</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/sprite[@depth='5']/@width">1007</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='searchControls']/@width">852</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='description']/@width">851</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='description']/sprite[@name='backgroundMain']/@width">857</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='description']/rect/label[@name='descriptionText']/@width">844</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='ingredients']/@width">851</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='ingredients']/grid[@controller='IngredientList']/@width">851</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='ingredients']/grid[@controller='IngredientList']/@cell_width">851</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='unlockedBy']/@width">851</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='unlockedBy']/grid[@controller='UnlockByList']/@width">851</set>
-   <set xpath="/windows/window[@name='craftingInfoPanel']/rect[@name='contentCraftingInfo']/rect[@name='unlockedBy']/grid[@controller='UnlockByList']/@cell_width">851</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/@width">1010</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header']/label[@name='windowName']/@width">902</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header']/label[@justify='right']/@pos">752,-8</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='header']/sprite[@name='costIcon']/@pos">979,-10</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/sprite[@depth='5']/@width">1007</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='searchControls']/@width">852</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@name='searchControls']/sprite[@type='sliced']/@width">853</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@pos='153,0']/@width">851</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@pos='153,0']/sprite[@name='backgroundMain']/@width">857</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@pos='153,0']/label[@name='descriptionText']/@width">844</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@pos='153,-43']/@width">851</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@pos='153,-43']/sprite[@name='backgroundMain']/@width">857</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@pos='153,-43']/rect[@visible='{showstats}']/@width">857</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@pos='153,-43']/rect[@visible='{showstats}']/rect/label[@width='430']/@width">834</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@pos='153,-43']/rect[@visible='{showdescription}']/label[@name='descriptionText']/@width">844</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/grid[@name='parts']/@cols">11</set>
-   <set xpath="/windows/window[@name='itemInfoPanel']/rect[@name='contentInfo']/rect[@visible='{iscomparing}']/@width">854</set>
-   <set xpath="/windows/window[@name='buffInfoPanel']/@width">1007</set>
-   <set xpath="/windows/window[@name='buffInfoPanel']/rect[@name='contentBuffInfo']/rect/sprite[@depth='5']/@width">1007</set>
-   <set xpath="/windows/window[@name='buffInfoPanel']/rect[@name='contentBuffInfo']/rect/rect[@name='description']/@width">852</set>
-   <set xpath="/windows/window[@name='buffInfoPanel']/rect[@name='contentBuffInfo']/rect/rect[@depth='1']/sprite[@name='backgroundMain']/@width">857</set>
-   <set xpath="/windows/window[@name='buffInfoPanel']/rect[@name='contentBuffInfo']/rect/rect[@depth='1']/rect/label[@name='descriptionText']/@width">857</set>
-   <set xpath="/windows/window[@name='windowBackpack']/@width">1008</set>
-   <set xpath="/windows/window[@name='windowBackpack']/@height">582</set>
-   <set xpath="/windows/window[@name='windowBackpack']/rect/rect[@width='300']/@pos">303,0</set>
-   <set xpath="/windows/window[@name='windowBackpack']/rect/label[@depth='2']/@pos">775,-8</set>
-   <set xpath="/windows/window[@name='windowBackpack']/rect/label[@depth='2']/@width">200</set>
-   <setattribute xpath="/windows/window[@name='windowBackpack']/rect/label[@depth='2']" name="color">[Golden]</setattribute>
-   <set xpath="/windows/window[@name='windowBackpack']/rect/sprite[@name='costIcon']/@pos">979,-10</set>
-   <set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/sprite[@name='backgroundMain']/@width">1008</set>
-   <set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/sprite[@name='backgroundMain']/@height">537</set>
-   <set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@rows">8</set>
-   <set xpath="/windows/window[@name='windowBackpack']/rect[@name='content']/grid[@name='inventory']/@cols">15</set>
+   <!-- 背包：还原官方3.4背包体系，移除120格宽屏适配（历史实现见git fe5ad1dd） -->
 
 </Marisa>
