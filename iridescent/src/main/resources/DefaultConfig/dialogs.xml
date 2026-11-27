@@ -15,6 +15,7 @@
 			<response_entry id="jobshavenotallowed" />
 			<response_entry id="specialjobshave" />
 			<!-- <response_entry id="background" /> -->
+			<response_entry id="dronecommands" />
 			<response_entry id="admin" />
 			<response_entry id="done" />
 		</statement>
@@ -152,6 +153,11 @@
 		<statement id="nojobs" text="dialog_trader_statement_nojobs" nextstatementid="start" />
 
 		<statement id="jobsnotallowed" text="dialog_trader_statement_notallowed" nextstatementid="start" />
+		
+		<statement id="dronecommands" text="dialog_trader_statement_drone">
+			<response_entry id="droneunstuck" />
+			<response_entry id="nevermind" />
+		</statement>
 
 		<statement id="admin" text="dialog_trader_statement_admin">
 			<response_entry id="restock" />
@@ -263,6 +269,13 @@
 		<response id="noah" text="dialog_trader_response_noah" nextstatementid="noah" />
 		<response id="whiteriveroutposts" text="dialog_trader_response_whiteriveroutposts" nextstatementid="whiteriveroutposts" />
 		<response id="nevermind" text="dialog_trader_response_nevermind" nextstatementid="start" />
+
+		<response id="dronecommands" text="dialog_trader_response_drone_commands" nextstatementid="dronecommands" >
+		</response>
+		
+		<response id="droneunstuck" text="dialog_trader_response_drone_commands_unstuck">
+			<action type="Trader" id="drone_commands_unstuck" />
+		</response>
 
 		<response id="admin" text="dialog_trader_response_admin" nextstatementid="admin" >
 			<requirement type="Admin" requirementtype="Hide" />
