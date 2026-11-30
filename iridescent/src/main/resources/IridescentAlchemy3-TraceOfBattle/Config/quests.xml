@@ -103,20 +103,16 @@
 				<property name="radius" value="100"/>
 			</objective>
 
-			<action type="SpawnEnemy" phase="4">
-				<property name="id" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
-				<property name="value" value="1" param1="kill_count"/>
-				<property name="safe_spawn" value="true"/>
-				<property name="spawn_area" value="player"/>
-				<property name="delay" value="5"/>
-			</action>
-
-			<objective type="EntityKill">
+			<!-- 3.4直连方案：EntityKill目标遥测NRE（entityNames字段无人赋值，XML无法触及），
+			     改用GameEvent目标：boss生成与击杀判定迁入GameEvent sequence（SpawnEntity→WaitForDead，事件名=boss类名），
+			     objective激活后由其Update自触发事件（IL取证：ObjectiveGameEvent.Update在GameEventState==0时调
+			     GameEventManager.HandleAction触发一次），故不写action——action+objective双触发会生成2只boss；
+			     服务器执行sequence→完成回执（NetPackageGameEventResponse）驱动objective完成——
+			     客户端零模组直连可用，遥测仅上报event_id无NRE。 -->
+			<objective type="GameEvent">
 				<property name="objective_name_key" value="quest_poi_kill_boss_emergency_group_name"/>
-				<property name="target_tags" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
-				<!-- 3.4版本EntityKill改用entity_names匹配实体（target_tags已不被解析，缺失会导致遥测NRE） -->
-				<property name="entity_names" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
-				<property name="needed_count" value="1" param1="kill_count"/>
+				<property name="event" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
+				<property name="event_tag" value=""/>
 				<property name="phase" value="4"/>
 			</objective>
 
@@ -2555,6 +2551,10 @@
 			<property name="response_key" value="quest_poi_kill_boss_response"/>
 			<property name="reward_choices_count" value="5"/>
 			<property name="extra_tags" value="" param1="extra_tags"/>
+			<!-- 3.4直连方案：GameEvent目标完成回包只发触发者（IL确证：GameEventActionSequence.Update回包
+			     recipient=Requester），但组队时每个队友的objective都会自触发事件（无single_instance去重，
+			     可并发多实例）→每人一只boss、回包各回各的Requester、各自objective完成——配合shareable=true
+			     任务共享可组队同做（底线方案：每人一只boss）；先完成者带动全队阶段，未杀的boss留场可顺手清 -->
 			<property name="shareable" value="true"/>
 
 			<property name="completiontype" value="TurnIn"/>
@@ -2598,19 +2598,12 @@
 				<property name="radius" value="100"/>
 			</objective>
 
-			<action type="SpawnEnemy" phase="4">
-				<property name="id" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
-				<property name="value" value="1" param1="kill_count"/>
-				<property name="safe_spawn" value="true"/>
-				<property name="spawn_area" value="player"/>
-				<property name="delay" value="5"/>
-			</action>
-
-			<objective type="EntityKill">
+			<!-- 3.4直连方案：同紧急任务，EntityKill换GameEvent目标（事件名=boss类名，见gameevents.xml）；
+			     不写action，objective激活后由其Update自触发（action+objective双触发=2只boss） -->
+			<objective type="GameEvent">
 				<property name="objective_name_key" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
-				<property name="target_tags" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
-				<property name="entity_names" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
-				<property name="needed_count" value="1" param1="kill_count"/>
+				<property name="event" value="questIridescentBossN001Wolf" param1="entity_boss_spawn"/>
+				<property name="event_tag" value=""/>
 				<property name="phase" value="4"/>
 			</objective>
 
