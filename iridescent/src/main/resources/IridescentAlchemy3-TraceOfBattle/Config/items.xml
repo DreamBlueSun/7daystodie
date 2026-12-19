@@ -400369,7 +400369,13 @@
                 <requirement name="ProgressionLevel" progression_name="perkMarisaLoadingExpansion" operation="GTE" value="3"/>
                 <requirement name="RoundsInMagazine" operation="Equals" value="2"/>
             </triggered_effect>
-            <passive_effect name="MagazineSize" operation="base_set" value="@.MarisaBowMagazineSize"/>
+            <passive_effect name="MagazineSize" operation="base_set" value="1"/>
+            <passive_effect name="MagazineSize" operation="base_set" value="2">
+                <requirement name="CVarCompare" cvar=".MarisaBowMagazineSize" operation="GTE" value="2"/>
+            </passive_effect>
+            <passive_effect name="MagazineSize" operation="base_set" value="3">
+                <requirement name="CVarCompare" cvar=".MarisaBowMagazineSize" operation="GTE" value="3"/>
+            </passive_effect>
         </effect_group>
         <effect_group name="Bow Arrow Rest Dynamic MagazineSize">
             <requirement name="CVarCompare" cvar=".MarisaBowMagazineSize" operation="GTE" value="1"/>
@@ -400388,7 +400394,13 @@
             <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowMagazineSize" operation="set" value="3">
                 <requirement name="ProgressionLevel" progression_name="perkMarisaLoadingExpansion" operation="GTE" value="3"/>
             </triggered_effect>
-            <passive_effect name="MagazineSize" operation="base_set" value="@.MarisaBowMagazineSize"/>
+            <passive_effect name="MagazineSize" operation="base_set" value="1"/>
+            <passive_effect name="MagazineSize" operation="base_set" value="2">
+                <requirement name="CVarCompare" cvar=".MarisaBowMagazineSize" operation="GTE" value="2"/>
+            </passive_effect>
+            <passive_effect name="MagazineSize" operation="base_set" value="3">
+                <requirement name="CVarCompare" cvar=".MarisaBowMagazineSize" operation="GTE" value="3"/>
+            </passive_effect>
         </effect_group>
         <effect_group name="Dynamic BurstRoundCount">
             <triggered_effect trigger="onSelfEquipStart" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="1"><requirement name="RoundsInMagazine" operation="Equals" value="1"/></triggered_effect>
@@ -400397,7 +400409,13 @@
             <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="1"><requirement name="RoundsInMagazine" operation="Equals" value="1"/></triggered_effect>
             <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="2"><requirement name="RoundsInMagazine" operation="Equals" value="2"/></triggered_effect>
             <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
-            <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+            <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+            <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+            </passive_effect>
+            <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+            </passive_effect>
         </effect_group>
     </append>
 
@@ -401201,7 +401219,7 @@
 	<remove xpath="/items/item[@name='gunHandgunT0PipePistol']"/>
 	<insertAfter xpath="/items/item[@name='meleeToolPaintTool']">
         <item name="gunHandgunT0PipePistol">
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,revolver,barrelAttachments,sideAttachments,smallTopAttachments,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,rangerDamage,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,revolver,barrelAttachments,sideAttachments,smallTopAttachments,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,rangerDamage,sneakMarisa,marisaPistolLevel"/>
             <property name="DisplayType" value="rangedGun"/>
             <property name="HoldType" value="83"/>
             <property name="Meshfile" value="@:Other/Items/Weapons/Ranged/PipeRevolver/pipeRevolverPrefab.prefab"/>
@@ -401292,7 +401310,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T1"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#999498"/>
@@ -401350,7 +401368,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T1"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#CCECFF"/>
@@ -401408,7 +401426,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T1"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#F5F918"/>
@@ -401466,7 +401484,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T1"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#67C483"/>
@@ -401524,7 +401542,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T2"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#84E1EC"/>
@@ -401582,7 +401600,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T2"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#7EA8FB"/>
@@ -401640,7 +401658,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T2"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#7555E1"/>
@@ -401698,7 +401716,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T2"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#FF985E"/>
@@ -401756,7 +401774,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T3"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#00FF00"/>
@@ -401814,7 +401832,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T3"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#00BFFF"/>
@@ -401872,7 +401890,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T3"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#BA55D3"/>
@@ -401930,7 +401948,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T3"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#FFA500"/>
@@ -401988,7 +402006,7 @@
             <property name="TraderStageTemplate" value="baseTier2"/>
             <property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="Group" value="Ammo/Weapons,Ranged Weapons,MarisaWeapon/T3"/>
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,sneakMarisa,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#6D0F0F"/>
@@ -402054,12 +402072,8 @@
         </item>
 
     </append>
-    <!-- ** 手枪 千锤百炼 -->
-    <append xpath="/items/item[@name='gunHandgunT0PipePistol' or starts-with(@name,'GunPistolS')]">
-        <effect_group name="EntityDamage PlayerLevelBonus">
-            <passive_effect name="EntityDamage" operation="base_add" value="@$PlayerLevelEntityDamageGunPistol" tags="perkGunslinger"/>
-        </effect_group>
-    </append>
+    <!-- ** 手枪 千锤百炼（伤害加成改由 buffStatusCheck01 经 HoldingItemHasTags=marisaPistolLevel 提供；
+         物品级 passive_effect 的 value 以 @ 开头时，腰带栏变化触发的 LogToolBeltUsageEvent 会以 entity=null 求值并抛出 NullReferenceException） -->
 
     <!-- ** SMG -->
     <append xpath="/items">

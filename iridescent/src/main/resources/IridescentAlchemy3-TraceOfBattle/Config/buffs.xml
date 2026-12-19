@@ -146,10 +146,10 @@
 	<remove xpath="/buffs/buff[@name='buffStatusCheck01']/effect_group/passive_effect[@name='WaterMax' or @name='FoodMax']"/>
 	<!-- *** DEBUFF的血量上限降低 -->
 	<set xpath="/buffs/buff[@name='buffInjuryAbrasion' or @name='buffInjuryAbrasionTreated']/effect_group/passive_effect[@name='HealthMaxBlockage']/@value">10</set>
-	<set xpath="/buffs/buff[@name='buffLegSprained' or @name='buffLegBroken' or @name='buffLegSplinted' or @name='buffLegCast']/effect_group/passive_effect[@name='HealthMaxBlockage']">10</set>
-	<set xpath="/buffs/buff[@name='buffArmSprained' or @name='buffArmBroken' or @name='buffArmSplinted' or @name='buffArmCast']/effect_group/passive_effect[@name='HealthMaxBlockage']">10</set>
-	<set xpath="/buffs/buff[@name='buffFatigued']/effect_group/passive_effect[@name='HealthMaxBlockage']">5</set>
-	<set xpath="/buffs/buff[@name='buffLaceration' or @name='buffInjuryConcussion']/effect_group/passive_effect[@name='HealthMaxBlockage']">10</set>
+	<set xpath="/buffs/buff[@name='buffLegSprained' or @name='buffLegBroken' or @name='buffLegSplinted' or @name='buffLegCast']/effect_group/passive_effect[@name='HealthMaxBlockage']/@value">10</set>
+	<set xpath="/buffs/buff[@name='buffArmSprained' or @name='buffArmBroken' or @name='buffArmSplinted' or @name='buffArmCast']/effect_group/passive_effect[@name='HealthMaxBlockage']/@value">10</set>
+	<set xpath="/buffs/buff[@name='buffFatigued']/effect_group/passive_effect[@name='HealthMaxBlockage']/@value">5</set>
+	<set xpath="/buffs/buff[@name='buffLaceration' or @name='buffInjuryConcussion']/effect_group/passive_effect[@name='HealthMaxBlockage']/@value">10</set>
 	<!-- *** 饥饿和口渴的体力上限降低 -->
 	<set xpath="/buffs/buff[@name='buffStatusHungry01']/effect_group/passive_effect[@name='StaminaMaxBlockage']/@value">20</set>
 	<set xpath="/buffs/buff[@name='buffStatusHungry02']/effect_group/passive_effect[@name='StaminaMaxBlockage']/@value">40</set>
@@ -442,6 +442,11 @@
 			<triggered_effect trigger="onSelfBuffUpdate" action="ModifyCVar" cvar="$PlayerLevelEntityDamageGunPistol" operation="set" value="300">
 				<requirement name="PlayerLevel" operation="GT" value="300"/>
 			</triggered_effect>
+		</effect_group>
+		<!-- 手枪 千锤百炼：手持带 marisaPistolLevel 标签的手枪时生效 -->
+		<effect_group>
+			<requirement name="HoldingItemHasTags" tags="marisaPistolLevel"/>
+			<passive_effect name="EntityDamage" operation="base_add" value="@$PlayerLevelEntityDamageGunPistol" tags="perkGunslinger"/>
 		</effect_group>
 
 		<!-- 添加 不屈 -->
