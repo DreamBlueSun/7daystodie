@@ -14,16 +14,15 @@
     <!-- 移除 护甲穿透 对长矛的效果 -->
     <remove xpath="/progression/perks/perk[@name='perkPenetrator']/effect_group/passive_effect[@name='TargetArmor' and @tags='perkJavelinMaster']"/>
 
-    <!-- 修改 医师 5级的安乐师对电击棒的伤害增量 -->
-    <remove xpath="/progression/perks/perk[@name='perkPhysician']/effect_group/passive_effect[@name='EntityDamage' and @tags='stunBaton']"/>
-    <insertAfter xpath="/progression/perks/perk[@name='perkPhysician']/effect_group/requirement[@name='EntityTagCompare' and @target='other']">
+    <!-- 修改 医师 5级的安乐师对电击棒的伤害增量 (3.4: 官方已改为 buffPhysicianEuthanizer 处决机制，旧 passive 与直属 requirement 锚点不存在，改为直接追加到第一个 effect_group) -->
+    <append xpath="/progression/perks/perk[@name='perkPhysician']/effect_group[1]">
 		<passive_effect name="EntityDamage" operation="base_add" level="5" value="@.MeleeStunBatonPerkPhysicianEntityDamage" tags="stunBaton">
             <requirement name="!EntityTagCompare" target="other" tags="boss"/>
         </passive_effect>
 		<passive_effect name="EntityDamage" operation="base_add" level="5" value="@.MeleeStunBatonPerkPhysicianEntityDamageBoss" tags="stunBaton">
             <requirement name="EntityTagCompare" target="other" tags="boss"/>
         </passive_effect>
-    </insertAfter>
+    </append>
 
     <!-- 修改 治疗因子 的回复速度 -->
     <set xpath="/progression/perks/perk[@name='perkHealingFactor']/effect_group/passive_effect[@name='HealthChangeOT']/@value">.1,.2,.3,.4,.5</set>

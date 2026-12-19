@@ -1342,7 +1342,9 @@
 
         <!-- 收集器（小石子） -->
         <block name="cntDewCollectorRockSmall">
+            <property name="CollectorType" value="DewCollector"/>
             <property name="Class" value="Collector"/>
+            <property name="Stacknumber" value="500"/>
             <property name="ItemIconBackdrop" value="ui_game_symbol_mining"/>
 	        <property name="ItemBackgroundColor" value="202,190,33,255"/>
             <property name="CreativeMode" value="Player"/>
@@ -1352,7 +1354,7 @@
             <property name="Shape" value="ModelEntity"/>
 	        <property name="TintColor" value="999498"/>
 	        <property name="CustomIcon" value="waterHeaterWhite"/>
-	        <property name="Model" value="Entities/Appliances/heaterHotWaterPrefab"/>
+	        <property name="Model" value="@:Entities/Appliances/heaterHotWaterPrefab.prefab"/>
             <property name="MultiBlockDim" value="1,2,1"/>
             <property name="ImposterExchange" value="imposterBlock" param1="77"/>
             <property name="WaterFlow" value="permitted"/>
@@ -1364,13 +1366,15 @@
             <property name="StabilitySupport" value="false"/>
             <property name="OpenSound" value="collector_open"/>
             <property name="CloseSound" value="collector_close"/>
-            <property name="ConvertSound" value="collector_complete_item"/>
-            <property name="MinConvertTime" value="129600"/> <!-- 21600 Game Seconds = 6 Game Hours -->
-            <property name="MaxConvertTime" value="129600"/> <!-- 36000 Game Seconds = 10 Game Hours -->
-            <property name="ConvertToItem" value="resourceRockSmallBundle1000"/>
-            <property name="ModdedConvertToItem" value="resourceRockSmallBundle2000"/>
-            <property name="ModdedConvertSpeed" value="2"/>
-            <property name="ModdedConvertCount" value="2"/>
+            <!-- 3.4新收集器机制（照搬战痕适配版，字段含义参照官方cntDewCollector）；旧MinConvertTime/ConvertToItem体系已废弃 -->
+            <!-- define fuel types {name,fuelItem,fuelItem,...} All items count as a fuel unit of this named type -->
+            <!-- 燃料：汽油桶，每生产周期消耗100个 -->
+            <property name="FuelTypes" value="{gasCan,ammoGasCan}"/>
+            <!-- Production Time = 1000 ticks = 1 game hour -->
+            <!-- define output types {name,fuel,fuelCost,additionalCost,discountCost (with mod),convertTo,moddedConvertTo,moddedConvertSpeed,moddedconverCount,minProductionTime,maxProductionTime,sound} -->
+            <property name="OutputTypes" value="{resourceIridescentCube,gasCan,100,0,100,resourceRockSmallBundle1000,resourceRockSmallBundle2000,2,2,16000,16000,collector_complete_item}"/>
+            <!-- define output slots (currently up to 9). Output slots will wrap these values if they exceed the count-->
+            <property name="Outputs" value="resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube"/>
             <property name="ModTransformEnableNames" value="1,2,3"/>
             <property name="ModTypes" value="Speed,Count,Type"/>
             <property name="EconomicValue" value="5"/>
@@ -1398,9 +1402,15 @@
             <property name="SoundPlace" value="dewcollector_place"/>
             <property name="RequiredMods" value="toolDewGatherer,toolDewTarp,toolDewFilter"/>
             <property name="RequiredModsOnly" value="true"/>
-            <property name="CollectorEmptyText" value="dewCollectorEmpty"/>
-            <property name="CollectorHasItem1Text" value="dewCollectorHasDirtyWater"/>
-            <property name="CollectorHasItem2Text" value="dewCollectorHasWater"/>
+            <property name="EmptyText" value="dewCollectorEmpty"/>
+            <property name="HasItem1Text" value="dewCollectorHasDirtyWater"/>
+            <property name="HasItem2Text" value="dewCollectorHasWater"/>
+            <property name="FuelGridHeight" value="2"/>
+            <property name="OutputGridHeight" value="3"/>
+            <property name="FuelTitleText" value="emptyGasCan"/>
+            <property name="FuelTitleSprite" value="ui_game_symbol_gas"/>
+            <property name="FuelTitleSpriteAtlas" value="UIAtlas"/>
+            <property name="FuelTypesSprites" value="ammoGasCan,ItemIconAtlasGreyscale"/>
         </block>
 
         <!-- 收集器（粘土） -->
@@ -1409,10 +1419,9 @@
             <property name="DescriptionKey" value="oreDewCollectorDesc"/>
 	        <property name="TintColor" value="67C483"/>
 	        <property name="CustomIcon" value="waterHeaterWhite"/>
-            <property name="MinConvertTime" value="129600"/>
-            <property name="MaxConvertTime" value="129600"/>
-            <property name="ConvertToItem" value="resourceClayLumpBundle1000"/>
-            <property name="ModdedConvertToItem" value="resourceClayLumpBundle2000"/>
+            <property name="FuelTypes" value="{gasCan,ammoGasCan}"/>
+            <property name="OutputTypes" value="{resourceIridescentCube,gasCan,100,0,100,resourceClayLumpBundle1000,resourceClayLumpBundle2000,2,2,16000,16000,collector_complete_item}"/>
+            <property name="Outputs" value="resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube"/>
         </block>
 
         <!-- 收集器（黄铜） -->
@@ -1421,10 +1430,9 @@
             <property name="DescriptionKey" value="oreDewCollectorDesc"/>
 	        <property name="TintColor" value="F5F918"/>
 	        <property name="CustomIcon" value="waterHeaterWhite"/>
-            <property name="MinConvertTime" value="129600"/>
-            <property name="MaxConvertTime" value="129600"/>
-            <property name="ConvertToItem" value="resourceScrapBrassBundle1000"/>
-            <property name="ModdedConvertToItem" value="resourceScrapBrassBundle2000"/>
+            <property name="FuelTypes" value="{gasCan,ammoGasCan}"/>
+            <property name="OutputTypes" value="{resourceIridescentCube,gasCan,100,0,100,resourceScrapBrassBundle1000,resourceScrapBrassBundle2000,2,2,16000,16000,collector_complete_item}"/>
+            <property name="Outputs" value="resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube"/>
         </block>
 
         <!-- 收集器（铁） -->
@@ -1433,10 +1441,9 @@
             <property name="DescriptionKey" value="oreDewCollectorDesc"/>
 	        <property name="TintColor" value="FF985E"/>
 	        <property name="CustomIcon" value="waterHeaterWhite"/>
-            <property name="MinConvertTime" value="129600"/>
-            <property name="MaxConvertTime" value="129600"/>
-            <property name="ConvertToItem" value="resourceScrapIronBundle1000"/>
-            <property name="ModdedConvertToItem" value="resourceScrapIronBundle2000"/>
+            <property name="FuelTypes" value="{gasCan,ammoGasCan}"/>
+            <property name="OutputTypes" value="{resourceIridescentCube,gasCan,100,0,100,resourceScrapIronBundle1000,resourceScrapIronBundle2000,2,2,16000,16000,collector_complete_item}"/>
+            <property name="Outputs" value="resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube"/>
         </block>
 
         <!-- 收集器（硝酸盐粉） -->
@@ -1445,10 +1452,9 @@
             <property name="DescriptionKey" value="oreDewCollectorDesc"/>
 	        <property name="TintColor" value="CCECFF"/>
 	        <property name="CustomIcon" value="waterHeaterWhite"/>
-            <property name="MinConvertTime" value="129600"/>
-            <property name="MaxConvertTime" value="129600"/>
-            <property name="ConvertToItem" value="resourcePotassiumNitratePowderBundle1000"/>
-            <property name="ModdedConvertToItem" value="resourcePotassiumNitratePowderBundle2000"/>
+            <property name="FuelTypes" value="{gasCan,ammoGasCan}"/>
+            <property name="OutputTypes" value="{resourceIridescentCube,gasCan,100,0,100,resourcePotassiumNitratePowderBundle1000,resourcePotassiumNitratePowderBundle2000,2,2,16000,16000,collector_complete_item}"/>
+            <property name="Outputs" value="resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube"/>
         </block>
 
         <!-- 收集器（铅） -->
@@ -1457,10 +1463,9 @@
             <property name="DescriptionKey" value="oreDewCollectorDesc"/>
 	        <property name="TintColor" value="00BFFF"/>
 	        <property name="CustomIcon" value="waterHeaterWhite"/>
-            <property name="MinConvertTime" value="129600"/>
-            <property name="MaxConvertTime" value="129600"/>
-            <property name="ConvertToItem" value="resourceLeadBundle1000"/>
-            <property name="ModdedConvertToItem" value="resourceLeadBundle2000"/>
+            <property name="FuelTypes" value="{gasCan,ammoGasCan}"/>
+            <property name="OutputTypes" value="{resourceIridescentCube,gasCan,100,0,100,resourceLeadBundle1000,resourceLeadBundle2000,2,2,16000,16000,collector_complete_item}"/>
+            <property name="Outputs" value="resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube"/>
         </block>
 
         <!-- 收集器（煤炭） -->
@@ -1469,10 +1474,9 @@
             <property name="DescriptionKey" value="oreDewCollectorDesc"/>
 	        <property name="TintColor" value="000000"/>
 	        <property name="CustomIcon" value="waterHeaterWhite"/>
-            <property name="MinConvertTime" value="129600"/>
-            <property name="MaxConvertTime" value="129600"/>
-            <property name="ConvertToItem" value="resourceCoalBundle1000"/>
-            <property name="ModdedConvertToItem" value="resourceCoalBundle2000"/>
+            <property name="FuelTypes" value="{gasCan,ammoGasCan}"/>
+            <property name="OutputTypes" value="{resourceIridescentCube,gasCan,100,0,100,resourceCoalBundle1000,resourceCoalBundle2000,2,2,16000,16000,collector_complete_item}"/>
+            <property name="Outputs" value="resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube"/>
         </block>
 
         <!-- 收集器（油页岩） -->
@@ -1481,10 +1485,9 @@
             <property name="DescriptionKey" value="oreDewCollectorDesc"/>
 	        <property name="TintColor" value="BA55D3"/>
 	        <property name="CustomIcon" value="waterHeaterWhite"/>
-            <property name="MinConvertTime" value="129600"/>
-            <property name="MaxConvertTime" value="129600"/>
-            <property name="ConvertToItem" value="resourceOilShaleBundle1000"/>
-            <property name="ModdedConvertToItem" value="resourceOilShaleBundle2000"/>
+            <property name="FuelTypes" value="{gasCan,ammoGasCan}"/>
+            <property name="OutputTypes" value="{resourceIridescentCube,gasCan,100,0,100,resourceOilShaleBundle1000,resourceOilShaleBundle2000,2,2,16000,16000,collector_complete_item}"/>
+            <property name="Outputs" value="resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube,resourceIridescentCube"/>
         </block>
 
     </append>
