@@ -3443,15 +3443,27 @@
 
 	<!-- *** buffPhysicianEuthanizer -->
 	<!-- Buff that triggers when the Euthanizer perk is fired -->
+	<!-- Feedback only (icon and sound). The kill is applied by buffPhysicianEuthanized on the victim (SDTD-29330) -->
 	<buff name="buffPhysicianEuthanizer" name_key="buffPhysicianEuthanizerName" description_key="buffPhysicianEuthanizerDesc" icon="ui_game_symbol_euthanizer" icon_color="0,255,0">
 		<stack_type value="ignore"/>
 		<duration value="3"/>
 		<display_value_key value="Kill"/>
 		<display_value value="xxx"/>
-		
+
 		<effect_group>
 			<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="ui_skill_purchase" play_in_head="true"/>
-			<triggered_effect trigger="onSelfBuffStart" action="ModifyStats" stat="Health" target="other" operation="set" value="-25000"/>
+		</effect_group>
+	</buff>
+
+	<!-- *** buffPhysicianEuthanized -->
+	<!-- TRIGGERED_BY: Progression = perkPhysician (rank 5, stun baton hit) -->
+	<!-- Applied to the victim of the Euthanizer perk. Kills self so the target can't be resolved to another entity -->
+	<buff name="buffPhysicianEuthanized" name_key="buffPhysicianEuthanizerName" hidden="true">
+		<stack_type value="ignore"/>
+		<duration value="1"/>
+
+		<effect_group>
+			<triggered_effect trigger="onSelfBuffStart" action="ModifyStats" stat="Health" operation="set" value="-25000"/>
 		</effect_group>
 	</buff>
 
@@ -4433,7 +4445,7 @@
 	<!-- This will only happen if the _fallSpeed is GTE .08 -->
 	<!-- NPC and vehicles use a simpler, hard coded version. (which is why Parkour or candy will have no effect while on a vehicle) -->
 	<buff name="buffPlayerFallingDamage" name_key="buffInjuryBleedingName" description_key="buffInjuryBleedingDesc" icon="ui_game_symbol_critical" icon_color="255,0,0" hidden="true">
-		<damage_type value="break"/>
+		<damage_type value="falling"/>
 		<stack_type value="ignore"/>
 		<duration value=".1"/>
 
@@ -4562,7 +4574,7 @@
 			<!-- apply fall damage -->
 			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".impactSpeed" operation="subtract" value=".189"/>
 			<triggered_effect trigger="onSelfBuffStart" action="ModifyCVar" cvar=".impactSpeed" operation="multiply" value="300"/>
-			<triggered_effect trigger="onSelfBuffStart" action="ModifyStats" stat="Health" operation="subtract" value="@.impactSpeed">
+			<triggered_effect trigger="onSelfBuffStart" action="Damage" amount="@.impactSpeed">
 				<requirement name="!HasBuff" buff="buffDrugOhShitzDrops,buffTwitchDontBreakLeg,buffDontBreakMyLeg,god"/>
 				<requirement name="CVarCompare" cvar=".impactSpeed" operation="GTE" value="1"/>
 			</triggered_effect>
@@ -4631,7 +4643,7 @@
 
 		<effect_group>
 			<!-- If no leg buffs, add sprained leg buff -->
-			<requirement name="!HasBuff" buff="buffLegBroken,buffLegSplinted,buffLegCast"/>
+			<requirement name="!HasBuff" buff="buffLegSprained,buffLegBroken,buffLegSplinted,buffLegCast"/>
 				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffLegSprained"/>
 		</effect_group>
 	</buff>
@@ -5120,7 +5132,7 @@
 
 		<effect_group>
 			<!-- If no arm buffs, add sprained arm buff -->
-			<requirement name="!HasBuff" buff="buffArmBroken,buffArmSplinted,buffArmCast"/>
+			<requirement name="!HasBuff" buff="buffArmSprained,buffArmBroken,buffArmSplinted,buffArmCast"/>
 				<triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="buffArmSprained"/>
 		</effect_group>
 	</buff>

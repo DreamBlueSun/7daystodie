@@ -3216,8 +3216,23 @@
 
 		<effect_group>
 			<!-- Each blow landed with a stun baton has a 10% higher chance for instant death -->
+			<!-- Roll once into a temp cvar so the kill on the victim and the feedback buff on self always agree -->
+			<triggered_effect trigger="onSelfDamagedOther" action="ModifyCVar" cvar=".perkPhysicianEuthanizerRoll" operation="set" value="randomint(0,100)">
+				<requirement name="ProgressionLevel" progression_name="perkPhysician" operation="EQ" value="5"/>
+				<requirement name="HoldingItemHasTags" tags="stunBaton"/>
+				<requirement name="IsAlive" target="other"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal,bandit"/>
+			</triggered_effect>
+			<!-- The kill is applied by a buff on the victim, so it can never resolve to a different "other" entity (SDTD-29330) -->
+			<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" target="other" buff="buffPhysicianEuthanized">
+				<requirement name="CVarCompare" cvar=".perkPhysicianEuthanizerRoll" operation="LTE" value="10"/>
+				<requirement name="ProgressionLevel" progression_name="perkPhysician" operation="EQ" value="5"/>
+				<requirement name="HoldingItemHasTags" tags="stunBaton"/>
+				<requirement name="IsAlive" target="other"/>
+				<requirement name="EntityTagCompare" target="other" tags="zombie,animal,bandit"/>
+			</triggered_effect>
 			<triggered_effect trigger="onSelfDamagedOther" action="AddBuff" buff="buffPhysicianEuthanizer">
-				<requirement name="RandomRoll" seed_type="Random" min_max="0,100" operation="LTE" value="10"/>
+				<requirement name="CVarCompare" cvar=".perkPhysicianEuthanizerRoll" operation="LTE" value="10"/>
 				<requirement name="ProgressionLevel" progression_name="perkPhysician" operation="EQ" value="5"/>
 				<requirement name="HoldingItemHasTags" tags="stunBaton"/>
 				<requirement name="IsAlive" target="other"/>
