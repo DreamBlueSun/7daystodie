@@ -249,6 +249,12 @@
 				<triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="buffT3PerkMarisaCheck"/>
 		</effect_group>
 
+		<!-- * 手枪 属性解放 伤害补正（从物品级迁至 buff 侧）：物品级 passive_effect 的 value 以 @ 开头时，腰带栏变化触发的 LogToolBeltUsageEvent 会以 entity=null 求值并抛 NullReferenceException -->
+		<effect_group>
+			<requirement name="HoldingItemHasTags" tags="marisaPistolLevel"/>
+			<passive_effect name="DamageModifier" operation="perc_add" value="@$PlayerLevelDamageModifierGunPistol"/>
+		</effect_group>
+
 	</append>
 
 

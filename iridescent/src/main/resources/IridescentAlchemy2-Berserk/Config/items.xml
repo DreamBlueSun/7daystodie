@@ -19,6 +19,7 @@
     <!-- T0带弹药的武器修改 -->
 	<set xpath="/items/item[@name='gunBowT0PrimitiveBow']/property[@class='Action0']/property[@name='Magazine_items']/@value">ammoArrowStone</set>
 	<set xpath="/items/item[@name='gunHandgunT0PipePistol']/property[@class='Action0']/property[@name='Magazine_items']/@value">ammo9mmBulletBall</set>
+	<set xpath="/items/item[@name='gunHandgunT0PipePistol']/property[@name='Tags']/@value">T0,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,revolver,barrelAttachments,sideAttachments,smallTopAttachments,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,rangerDamage,scrap100,marisaPistolLevel</set>
 	<set xpath="/items/item[@name='gunShotgunT0PipeShotgun']/property[@class='Action0']/property[@name='Magazine_items']/@value">ammoShotgunShell</set>
 	<set xpath="/items/item[@name='gunRifleT0PipeRifle']/property[@class='Action0']/property[@name='Magazine_items']/@value">ammo762mmBulletBall</set>
 	<set xpath="/items/item[@name='gunMGT0PipeMachineGun']/property[@class='Action0']/property[@name='Magazine_items']/@value">ammo762mmBulletBall</set>
@@ -307309,7 +307310,19 @@
             <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
             <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
             <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-            <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+            <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+            <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+            </passive_effect>
+            <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+            </passive_effect>
+            <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+            </passive_effect>
+            <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+            </passive_effect>
         </effect_group>
 	</append>
     <append xpath="/items">
@@ -307393,7 +307406,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
 			<effect_group name="sneak damage bonus">
 				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
@@ -307490,7 +307515,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
 			<effect_group name="sneak damage bonus">
 				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
@@ -307587,7 +307624,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
 			<effect_group name="sneak damage bonus">
 				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
@@ -307684,7 +307733,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
 			<effect_group name="sneak damage bonus">
 				<requirement name="CVarCompare" cvar="_crouching" operation="Equals" value="1"/>
@@ -307778,7 +307839,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="1"/>
@@ -307875,7 +307948,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="1"/>
@@ -307972,7 +308057,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="1"/>
@@ -308069,7 +308166,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="1"/>
@@ -308740,6 +308849,7 @@
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
+			<property name="Tags" value="T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,marisaPistolLevel"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#999498"/>
             <property name="EconomicValue" value="200"/>
@@ -308803,6 +308913,7 @@
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
+			<property name="Tags" value="T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,marisaPistolLevel"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#CCECFF"/>
             <property name="EconomicValue" value="500"/>
@@ -308866,6 +308977,7 @@
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
+			<property name="Tags" value="T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,marisaPistolLevel"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#F5F918"/>
             <property name="EconomicValue" value="900"/>
@@ -308929,6 +309041,7 @@
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
+			<property name="Tags" value="T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,marisaPistolLevel"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#67C483"/>
             <property name="EconomicValue" value="1600"/>
@@ -308992,6 +309105,7 @@
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
+			<property name="Tags" value="T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,marisaPistolLevel"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#84E1EC"/>
             <property name="EconomicValue" value="2600"/>
@@ -309055,6 +309169,7 @@
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
+			<property name="Tags" value="T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,marisaPistolLevel"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#7EA8FB"/>
             <property name="EconomicValue" value="4100"/>
@@ -309118,6 +309233,7 @@
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
+			<property name="Tags" value="T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,marisaPistolLevel"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#7555E1"/>
             <property name="EconomicValue" value="6100"/>
@@ -309181,6 +309297,7 @@
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
+			<property name="Tags" value="T1,weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,marisaPistolLevel"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
             <property name="CustomIconTint" value="#FF985E"/>
             <property name="EconomicValue" value="9100"/>
@@ -322502,7 +322619,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="2"/>
@@ -322600,7 +322729,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="2"/>
@@ -322698,7 +322839,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="2"/>
@@ -322796,7 +322949,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="2"/>
@@ -322893,7 +323058,19 @@
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="3"><requirement name="RoundsInMagazine" operation="Equals" value="3"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="4"><requirement name="RoundsInMagazine" operation="Equals" value="4"/></triggered_effect>
                 <triggered_effect trigger="onReloadStop" action="ModifyCVar" cvar=".MarisaBowRoundsInMagazine" operation="set" value="5"><requirement name="RoundsInMagazine" operation="Equals" value="5"/></triggered_effect>
-                <passive_effect name="BurstRoundCount" operation="base_set" value="@.MarisaBowRoundsInMagazine"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="1"/>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="2">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="2"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="3">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="3"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="4">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="4"/>
+                </passive_effect>
+                <passive_effect name="BurstRoundCount" operation="base_set" value="5">
+                    <requirement name="CVarCompare" cvar=".MarisaBowRoundsInMagazine" operation="GTE" value="5"/>
+                </passive_effect>
             </effect_group>
             <effect_group name="MagazineSize Up">
                 <passive_effect name="MagazineSize" operation="base_add" value="2"/>
@@ -323339,7 +323516,7 @@
     <append xpath="/items">
 
         <item name="GunPistolS9">
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
@@ -323403,7 +323580,7 @@
         </item>
 
         <item name="GunPistolS10">
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
@@ -323467,7 +323644,7 @@
         </item>
 
         <item name="GunPistolS11">
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
@@ -323531,7 +323708,7 @@
         </item>
 
         <item name="GunPistolS12">
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
 			<property name="UnlockedBy" value="craftingHandguns"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
@@ -323595,7 +323772,7 @@
         </item>
 
         <item name="GunPistolS13">
-            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa"/>
+            <property name="Tags" value="weapon,ranged,holdBreathAiming,reloadPenalty,gun,shortRange,pistol,barrelAttachments,sideAttachments,smallTopAttachments,magazine,firingMode,attAgility,perkGunslinger,9mmGun,attachmentsIncluded,canHaveCosmetic,handgunSkill,PerkT3Marisa,marisaPistolLevel"/>
             <property name="SellableToTrader" value="false"/>
 			<property name="Extends" value="gunHandgunT1Pistol"/>
             <property name="CustomIcon" value="gunHandgunT1Pistol"/>
@@ -323658,11 +323835,8 @@
         </item>
 
 	</append>
-    <append xpath="/items/item[@name='gunHandgunT0PipePistol' or starts-with(@name,'GunPistolS')]">
-        <effect_group name="DamageModifier_PlayerLevelBonus">
-            <passive_effect name="DamageModifier" operation="perc_add" value="@$PlayerLevelDamageModifierGunPistol"/>
-        </effect_group>
-    </append>
+    <!-- ** 手枪 属性解放 伤害补正：改由 buffs.xml 的 buffStatusCheck01 经 HoldingItemHasTags=marisaPistolLevel 提供
+         （物品级 passive_effect 的 value 以 @ 开头时，腰带栏变化触发的 LogToolBeltUsageEvent 会以 entity=null 求值并抛 NullReferenceException） -->
 
 	<!-- ** 远程武器 SMG -->
     <append xpath="/items">
